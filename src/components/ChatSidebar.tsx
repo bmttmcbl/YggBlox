@@ -1,4 +1,5 @@
 import posthog from "posthog-js/dist/module.full.no-external.js";
+import { YggBloxMark } from "@/components/YggBloxMark";
 import { type MouseEvent, memo, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MENU_ITEM, MENU_SURFACE } from "@/components/ui/menu";
@@ -280,7 +281,11 @@ const ChatSidebar = memo(function ChatSidebar({
       ) : (
         <>
           <div className="flex h-11 items-center justify-between px-3">
-            <span className="text-sm font-medium text-muted-foreground">Chats</span>
+            <div className="flex items-center gap-2">
+              <YggBloxMark size={16} variant="glyph" className="text-foreground" />
+              <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">YggBlox</span>
+              <span className="rounded border border-border/80 bg-card/80 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">Chats</span>
+            </div>
             <div className="flex items-center gap-0.5">
               <button
                 onClick={handleCreate}
@@ -347,12 +352,18 @@ const ChatSidebar = memo(function ChatSidebar({
                 >
                   <div
                     onContextMenu={(event) => openContextMenu(event, session)}
-                    className={`group relative mx-1 rounded-md transition-colors duration-150 ${
+                    className={`group relative mx-1 rounded-md border transition-colors duration-150 ${
                       isActive
-                        ? "bg-accent text-foreground"
-                        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                        ? "border-foreground/10 bg-accent text-foreground"
+                        : "border-transparent text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                     }`}
                   >
+                    {isActive && (
+                      <span
+                        className="ygg-active-bar pointer-events-none absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-full bg-foreground"
+                        aria-hidden="true"
+                      />
+                    )}
                     {isEditing ? (
                       <div className="flex items-start gap-2 px-2 py-1.5">
                         <div

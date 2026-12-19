@@ -1,6 +1,9 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="32" y="32" width="448" height="448" rx="112" fill="#1c1917"/>
-  <rect x="144" y="176" width="72" height="72" rx="24" fill="#fafaf9"/>
-  <rect x="296" y="176" width="72" height="72" rx="24" fill="#fafaf9"/>
-  <path d="M168 328C168 328 204.8 376 256 376C307.2 376 344 328 344 328" stroke="#fafaf9" stroke-width="32" stroke-linecap="round"/>
+  <path d="M256 96Q302 146 256 196Q210 146 256 96Z" fill="#fafaf9"/>
+  <path d="M256 104Q298 152 256 198Q214 152 256 104Z" fill="#fafaf9" transform="rotate(-38 256 232)"/>
+  <path d="M256 104Q298 152 256 198Q214 152 256 104Z" fill="#fafaf9" transform="rotate(38 256 232)"/>
+  <path d="M256 112Q294 156 256 198Q218 156 256 112Z" fill="#fafaf9" transform="rotate(-76 256 232)"/>
+  <path d="M256 112Q294 156 256 198Q218 156 256 112Z" fill="#fafaf9" transform="rotate(76 256 232)"/>
+  <path d="M256 214C264 230 274 238 286 238L332 224L322 246C290 256 276 276 276 308C276 348 314 374 374 382C320 392 284 376 270 356L256 404L242 356C228 376 192 392 138 382C198 374 236 348 236 308C236 276 222 256 190 246L180 224L226 238C238 238 248 230 256 214Z" fill="#fafaf9"/>
 </svg>

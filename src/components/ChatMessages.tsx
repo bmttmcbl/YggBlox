@@ -1,4 +1,5 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { YggBloxMark } from "@/components/YggBloxMark";
 import {
   Bot,
   Brain,
@@ -241,17 +242,7 @@ const ImageLightbox = memo(function ImageLightbox() {
 
 // ── Inline BloxBot thinking indicator ────────────────────────────────────
 
-function StudLoader() {
-  return (
-    <span className="stud-loader" aria-hidden="true">
-      {STUDS.map((stud) => (
-        <span key={stud} />
-      ))}
-    </span>
-  );
-}
 
-const STUDS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function BloxBotThinking({ label = "Thinking", detail }: { label?: string; detail?: string }) {
   const [seconds, setSeconds] = useState(0);
@@ -264,8 +255,8 @@ function BloxBotThinking({ label = "Thinking", detail }: { label?: string; detai
     return () => window.clearInterval(timer);
   }, []);
   return (
-    <output className="flex min-h-[21px] min-w-0 items-center gap-2 text-sm">
-      <StudLoader />
+    <output className="inline-flex min-h-[26px] w-fit max-w-full min-w-0 items-center gap-2 rounded-full border border-border/90 bg-card/90 px-3 py-1 text-sm shadow-xs">
+      <YggBloxMark size={15} variant="glyph" className="ygg-tree-breathe text-foreground" />
       <span className="text-shimmer">{label}</span>
       {seconds > 0 && (
         <span className="text-xs tabular-nums text-muted-foreground/70">{seconds}s</span>
@@ -1150,7 +1141,7 @@ const MessageBubble = memo(function MessageBubble({
       className={`flex ${isUser ? "justify-end pb-5" : "justify-start"} ${hasText ? "pb-5" : "pb-1"}`}
     >
       <div
-        className={`max-w-[85%] ${isUser ? "rounded-2xl bg-secondary px-3.5 py-2 text-foreground" : "w-full"}`}
+        className={`max-w-[85%] ${isUser ? "ygg-user-bubble rounded-2xl border border-foreground/12 bg-secondary px-4 py-2 text-foreground" : "w-full"}`}
       >
         {isUser ? (
           <UserPartsView parts={msg.parts} />
@@ -1289,10 +1280,21 @@ function ChatMessages() {
 
   if (messageIds.length === 0 && !isBusy && !sessionError) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center px-6">
+      <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
+        <div className="ygg-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <ImageLightbox />
-        <div className="animate-fade-in-up text-center">
-          <h2 className="text-lg font-medium text-foreground">What would you like to build?</h2>
+        <div className="animate-fade-in-up relative z-10 text-center">
+          <div className="relative mx-auto mb-4 flex w-fit items-center justify-center">
+            <div
+              className="pointer-events-none absolute -inset-6 rounded-full bg-foreground/[0.06] blur-xl"
+              aria-hidden="true"
+            />
+            <YggBloxMark size={52} className="relative drop-shadow-md" />
+          </div>
+          <div className="mb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground/80">
+            YggBlox · New Session
+          </div>
+          <h2 className="text-lg font-medium tracking-[-0.02em] text-foreground">What would you like to build?</h2>
           <p className="mt-2 text-xs text-muted-foreground">
             Ask me to work on your Roblox game, build a small website, or anything else.
           </p>
@@ -1304,12 +1306,19 @@ function ChatMessages() {
   const virtualItems = virtualizer.getVirtualItems();
 
   return (
-    <div
-      ref={containerRef}
-      data-chat-scroll
-      onScroll={handleScroll}
-      className="app-scrollbar flex-1 overflow-y-auto [overflow-anchor:none]"
-    >
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <YggBloxMark size={210} variant="glyph" className="text-foreground/[0.03]" />
+      </div>
+      <div
+        ref={containerRef}
+        data-chat-scroll
+        onScroll={handleScroll}
+        className="app-scrollbar relative z-10 flex-1 overflow-y-auto [overflow-anchor:none]"
+      >
       <ImageLightbox />
       <div className="mx-auto max-w-2xl px-4 py-4">
         <div
@@ -1353,6 +1362,7 @@ function ChatMessages() {
         </div>
         <div ref={bottomRef} />
       </div>
+    </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir, rename, readFile, rm, writeFile } from "node:fs/promises";
 import { networkDriveLetters, onNetworkDrive } from "./networkDrives";
 import { isOpenableUrl } from "./openableUrl";
@@ -68,7 +69,7 @@ const defaultConfig: AppConfig = DEFAULT_APP_CONFIG;
 const configMutex = Effect.unsafeMakeSemaphore(1);
 
 function configPath(): string {
-  return join(app.getPath("userData"), "bloxbot-store.json");
+  return join(app.getPath("userData"), "yggblox-store.json");
 }
 
 let mainWindow: BrowserWindow | null = null;
@@ -425,37 +426,12 @@ const registerIpcHandlers = Effect.sync(() => {
       ),
     ),
   );
-  ipcMain.handle(channels.checkForUpdate, () =>
-    runMain(
-      Effect.gen(function* () {
-        if (!app.isPackaged) return null;
-        const result = yield* Effect.tryPromise({
-          try: () => autoUpdater.checkForUpdates(),
-          catch: (cause) =>
-            new DesktopMainError({ message: "Failed to check for updates", cause }),
-        });
-        if (!result) return null;
-        const body =
-          typeof result.updateInfo.releaseNotes === "string" ? result.updateInfo.releaseNotes : null;
-        return { version: result.updateInfo.version, body };
-      }),
-    ),
-  );
+  ipcMain.handle(channels.checkForUpdate, () => runMain(Effect.succeed(null)));
   ipcMain.handle(channels.installUpdate, () =>
     runMain(
-      Effect.gen(function* () {
-        if (!app.isPackaged) {
-          return yield* Effect.fail(
-            new DesktopMainError({ message: "Updates are only available in packaged builds" }),
-          );
-        }
-        yield* Effect.tryPromise({
-          try: () => autoUpdater.downloadUpdate(),
-          catch: (cause) =>
-            new DesktopMainError({ message: "Failed to download the update", cause }),
-        });
-        yield* Effect.sync(() => autoUpdater.quitAndInstall());
-      }),
+      Effect.fail(
+        new DesktopMainError({ message: "Updates are disabled in local YggBlox builds" }),
+      ),
     ),
   );
   // Kept here rather than on the page, since leaving Settings shouldn't stop or lose a setup.
@@ -625,10 +601,19 @@ const registerIpcHandlers = Effect.sync(() => {
 
 function createWindow(): Effect.Effect<void, DesktopMainError> {
   return Effect.gen(function* () {
+    const iconPath = join(
+      currentDirectory,
+      "..",
+      "..",
+      "electron",
+      "icons",
+      process.platform === "win32" ? "icon.ico" : "icon.png",
+    );
     const window = yield* Effect.try({
       try: () =>
         new BrowserWindow({
-          title: "BloxBot",
+          title: "YggBlox",
+          ...(existsSync(iconPath) ? { icon: iconPath } : {}),
           width: 920,
           height: 600,
           minWidth: 520,
@@ -649,7 +634,7 @@ function createWindow(): Effect.Effect<void, DesktopMainError> {
     yield* Effect.sync(() => {
       mainWindow = window;
       window.webContents.setUserAgent(
-        `${window.webContents.getUserAgent()} BloxBot/${app.getVersion()}`,
+        `${window.webContents.getUserAgent()} YggBlox/${app.getVersion()}`,
       );
       window.webContents.setWindowOpenHandler(({ url }) => {
         Effect.runFork(
@@ -692,7 +677,7 @@ function createWindow(): Effect.Effect<void, DesktopMainError> {
 
 const registerAppLifecycle = Effect.sync(() => {
   // Windows drops notifications from an app without this. It matches appId in electron-builder.yml.
-  if (process.platform === "win32") app.setAppUserModelId("ai.bloxbot.desktop");
+  if (process.platform === "win32") app.setAppUserModelId("local.yggblox.desktop");
 
   // Opening BloxBot again brings this window forward instead of starting a second copy.
   app.on("second-instance", () => {

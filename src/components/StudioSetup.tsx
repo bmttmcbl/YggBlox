@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { YggBloxMark } from "@/components/YggBloxMark";
 
 import findMcpImage from "@/assets/studio-setup/find-mcp.jpg";
 import flipSwitchImage from "@/assets/studio-setup/flip-switch.jpg";
@@ -339,41 +340,7 @@ function StudioScreenshot({ step, image, alt }: { step: number; image: string; a
 
 function BloxBotFace() {
   return (
-    <svg
-      width="52"
-      height="52"
-      viewBox="0 0 512 512"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="bloxbot-face shrink-0"
-      aria-hidden="true"
-    >
-      <rect x="32" y="32" width="448" height="448" rx="112" fill="currentColor" />
-      <rect
-        className="bloxbot-eye"
-        x="144"
-        y="176"
-        width="72"
-        height="72"
-        rx="24"
-        fill="var(--background)"
-      />
-      <rect
-        className="bloxbot-eye"
-        x="296"
-        y="176"
-        width="72"
-        height="72"
-        rx="24"
-        fill="var(--background)"
-      />
-      <path
-        d="M168 328C168 328 204.8 376 256 376C307.2 376 344 328 344 328"
-        stroke="var(--background)"
-        strokeWidth="32"
-        strokeLinecap="round"
-      />
-    </svg>
+    <YggBloxMark size={52} className="bloxbot-face shrink-0" />
   );
 }
 

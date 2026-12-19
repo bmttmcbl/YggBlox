@@ -1,4 +1,5 @@
 import { Boxes, Play } from "lucide-react";
+import { YggBloxMark } from "@/components/YggBloxMark";
 import posthog from "posthog-js/dist/module.full.no-external.js";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -434,9 +435,20 @@ function Chat() {
         ) : !ready ? (
           <LoadingScreen message="Initializing..." />
         ) : !activeSessionId ? (
-          <div className="flex flex-1 flex-col items-center justify-center px-6">
-            <div className="animate-fade-in-up text-center">
-              <h2 className="text-xl font-medium text-foreground">What would you like to build?</h2>
+          <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
+            <div className="ygg-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="animate-fade-in-up relative z-10 text-center">
+              <div className="relative mx-auto mb-5 flex w-fit items-center justify-center">
+                <div
+                  className="pointer-events-none absolute -inset-7 rounded-full bg-foreground/[0.06] blur-xl"
+                  aria-hidden="true"
+                />
+                <YggBloxMark size={60} className="relative drop-shadow-md" />
+              </div>
+              <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-muted-foreground/80">
+                YggBlox · Studio Engine
+              </div>
+              <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">What would you like to build?</h2>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 Start a new chat, or pick up where you left off.
               </p>

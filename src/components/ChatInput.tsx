@@ -824,7 +824,7 @@ function ChatInput({
           onDragLeave={onDragLeave}
           onDrop={onDrop}
           data-composer=""
-          className={`relative rounded-xl border bg-card transition-colors focus-within:border-foreground/20 ${isDragging ? "ring-2 ring-blue-400 border-blue-300 bg-blue-50/30" : ""}`}
+          className={`ygg-composer-shell relative rounded-2xl border border-foreground/12 bg-card transition-all duration-150 focus-within:border-foreground/30 ${isDragging ? "ring-2 ring-blue-400 border-blue-300 bg-blue-50/30" : ""}`}
         >
           {attachments.length > 0 && (
             <div className="flex gap-2 overflow-x-auto px-3 pt-2 pb-1">

@@ -1262,7 +1262,7 @@ function AboutTab({ appVersion }: { appVersion: string | null }) {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-6 @xl:px-6 @xl:py-8">
-      <h4 className="text-lg font-medium text-foreground">About BloxBot</h4>
+      <h4 className="text-lg font-medium text-foreground">About YggBlox</h4>
 
       {/* Version & update check */}
       <div className="mt-6">
@@ -1271,7 +1271,7 @@ function AboutTab({ appVersion }: { appVersion: string | null }) {
           <div className="flex items-center justify-between">
             <div>
               <span className="text-sm font-medium">
-                BloxBot{appVersion && <span> v{appVersion}</span>}
+                YggBlox{appVersion && <span> v{appVersion}</span>}
               </span>
             </div>
             {updateStatus === "idle" && (
