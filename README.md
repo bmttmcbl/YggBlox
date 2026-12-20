@@ -1,49 +1,35 @@
-# BloxBot
+# YggBlox
 
-Build Roblox games by describing what you want.
+AI-assisted Roblox development desktop workspace with custom World Tree visual identity, dual Light/Dark Obsidian theme, Yggdrasil Explorer hierarchy, and isolated local workspace management.
 
-**[Download](https://github.com/paralov/app-bloxbot-ai/releases/latest)** | **[Website](https://bloxbot.ai)**
-
-BloxBot is a free, open-source desktop app that connects AI models to Roblox Studio. It can read your place, write scripts, build UI and change objects while you watch. It uses [Studio's official MCP server](https://create.roblox.com/docs/studio/mcp), so there's no plugin to install.
-
-## Why BloxBot
-
-Roblox Studio can work with AI tools, but getting there usually means setting up a coding agent, config files and API keys. BloxBot does that for you: install it, turn on one setting in Studio, and start building. Free models work out of the box, and because it's open source, you can see exactly what it does in your place.
+**[Download Windows Installer (.exe)](https://github.com/bmttmcbl/YggBlox/releases/latest)**
 
 ## Features
 
-- **ChatGPT plans:** Use GPT-6.3 Astra with your Plus, Pro or Business plan. No API key needed.
-- **Any model:** free models, your own API key, or OAuth. You can also use your Claude plan through your own Claude Code login, at your own risk.
-- **Explorer:** browse even very large places, edit properties, attributes and tags by hand, and drag any object into your message.
-- **Instructions:** tell BloxBot what to keep in mind in every chat.
-- **Notifications:** get a ping when a chat finishes or needs you, while you work in Studio.
+- **Roblox Studio MCP Integration:** Connects directly to Roblox Studio's built-in MCP server (no external plugin required) to inspect instances, read/edit Luau scripts, and run automated playtests.
+- **Yggdrasil Explorer & Execution Timeline:** Depth-guided hierarchy connectors in Explorer, unified dark/light scrollbars, and World Tree execution status nodes (`Thinking`, `Thought`, `Ran code`).
+- **Multi-Provider Support:** Works with OpenCode free models, API keys, or OAuth providers.
+- **3D Pipeline:** Isolated Blender tools integration with interactive GLB/FBX preview and Roblox Open Cloud upload.
+- **Isolated Local Workspace:** Stores workspace files and exports separately under `~/YggBloxWorkspace` and `%LOCALAPPDATA%\yggblox`.
 
-## Get started
+## Installation
 
-1. [Download BloxBot](https://github.com/paralov/app-bloxbot-ai/releases/latest) for macOS (Apple Silicon), Windows or Debian/Ubuntu.
-2. Open a place in Roblox Studio.
-3. In Studio, open **Assistant** settings (three-dot menu) → **MCP Servers** and turn on **Studio as MCP server**.
-4. Open BloxBot and start building. Add your own models any time in Settings → Providers.
+### Option 1: Windows Installer (Recommended)
+1. Download `YggBlox-Setup-0.16.0.exe` from the [Latest Release](https://github.com/bmttmcbl/YggBlox/releases/latest).
+2. Run the installer and launch **YggBlox** from the Start Menu.
+3. In Roblox Studio, enable **Assistant settings → MCP Servers → Studio as MCP server**.
 
-On Windows, SmartScreen may warn about a new release. Click "More info", then "Run anyway".
+### Option 2: Build from Source
+Requires **Node.js 22+** and **pnpm 10+**:
 
-## Contributing
-
-Bug reports and pull requests are welcome. For anything big, [open an issue](https://github.com/paralov/app-bloxbot-ai/issues) first so we can talk it through.
-
-You'll need [Node.js](https://nodejs.org/) 22+ and [pnpm](https://pnpm.io/) 10+.
-
-```sh
+```bash
+git clone https://github.com/bmttmcbl/YggBlox.git
+cd YggBlox
 pnpm install
-pnpm dev
+pnpm typecheck
+pnpm package
 ```
-
-Before opening a pull request, run `pnpm test`, `pnpm typecheck` and `pnpm lint`, and add anything users will notice to the [changelog](CHANGELOG.md).
-
-## Built on
-
-[OpenCode](https://opencode.ai) runs the AI, and [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) connects it to Studio.
 
 ## License
 
-[MIT](LICENSE)
+Licensed under the [MIT License](./LICENSE).
