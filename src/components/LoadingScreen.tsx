@@ -41,7 +41,7 @@ function reportLink(message: string, technicalDetail?: string): string {
   const detail = technicalDetail
     ? `\n\nWhat happened:\n${scrubErrorMessage(technicalDetail).slice(0, REPORT_DETAIL_MAX_CHARS)}`
     : "";
-  return `mailto:support@bloxbot.ai?subject=${encodeURIComponent(message)}&body=${encodeURIComponent(detail)}`;
+  return `https://github.com/bmttmcbl/YggBlox/issues/new?title=${encodeURIComponent(message)}&body=${encodeURIComponent(detail)}`;
 }
 
 type UpdateCheckStatus =
@@ -353,7 +353,7 @@ function LoadingScreen({
                 rel="noreferrer"
                 className="underline transition-colors hover:text-foreground"
               >
-                Email support@bloxbot.ai
+                Report issue on GitHub
               </a>
             </div>
 

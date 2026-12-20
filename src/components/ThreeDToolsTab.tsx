@@ -18,7 +18,7 @@ const FAILURES: Record<BlenderFailureReason, string> = {
     "The download stopped. Check your connection, then try again. It picks up where it left off.",
   blocked: "Security software blocked this. Allow YggBlox, then try again.",
   corrupt: "The download came through damaged. Try again.",
-  other: "Blender couldn't be set up. Try again, or email support@bloxbot.ai if it keeps failing.",
+  other: "Blender couldn't be set up. Try again, or open an issue on github.com/bmttmcbl/YggBlox if it keeps failing.",
 };
 
 /** What the main process says when a file it had to delete was still in use. */

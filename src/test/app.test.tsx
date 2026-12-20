@@ -368,11 +368,11 @@ describe("User journeys", () => {
     expect(screen.queryByText("YggBlox shares AI usage data")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
       "href",
-      "https://bloxbot.ai/privacy?utm_source=bloxbot&utm_medium=desktop_app&utm_campaign=app_links&utm_content=privacy",
+      "https://github.com/bmttmcbl/YggBlox?utm_source=yggblox&utm_medium=desktop_app&utm_campaign=app_links&utm_content=privacy#license",
     );
     expect(screen.getByRole("link", { name: "Terms of Service" })).toHaveAttribute(
       "href",
-      "https://bloxbot.ai/terms?utm_source=bloxbot&utm_medium=desktop_app&utm_campaign=app_links&utm_content=privacy",
+      "https://github.com/bmttmcbl/YggBlox/blob/main/LICENSE?utm_source=yggblox&utm_medium=desktop_app&utm_campaign=app_links&utm_content=privacy",
     );
     expect(screen.getByRole("switch", { name: "Share AI usage data" })).toHaveAttribute(
       "aria-checked",
@@ -392,14 +392,14 @@ describe("User journeys", () => {
       fireEvent.click(await screen.findByText("Settings"));
       fireEvent.click(await screen.findByRole("button", { name: "Privacy" }));
       expect(screen.getByText("device-123")).toBeInTheDocument();
-      expect(screen.getByText("support@bloxbot.ai")).toBeInTheDocument();
+      expect(screen.getByText("github.com/bmttmcbl/YggBlox/issues")).toBeInTheDocument();
     } finally {
       loaded.mockRestore();
       distinctId.mockRestore();
     }
   });
 
-  it("links to Paralov, Studs.gg and the legal pages from About", async () => {
+  it("links to YggBlox, Studs.gg and the legal pages from About", async () => {
     const queryClient = createQueryClient();
     seedReadyState(queryClient, { detailedAnalytics: "disabled", analyticsNoticeVersion: 2 });
 
@@ -408,15 +408,15 @@ describe("User journeys", () => {
     fireEvent.click(await screen.findByText("Settings"));
     fireEvent.click(await screen.findByRole("button", { name: "About" }));
     const utm =
-      "?utm_source=bloxbot&utm_medium=desktop_app&utm_campaign=app_links&utm_content=about";
-    for (const [name, url] of [
-      ["Website", "https://bloxbot.ai/"],
-      ["Paralov", "https://paralov.com/"],
-      ["Studs.gg", "https://studs.gg/"],
-      ["Privacy Policy", "https://bloxbot.ai/privacy"],
-      ["Terms of Service", "https://bloxbot.ai/terms"],
+      "?utm_source=yggblox&utm_medium=desktop_app&utm_campaign=app_links&utm_content=about";
+    for (const [name, expected] of [
+      ["Website", `https://github.com/bmttmcbl/YggBlox${utm}`],
+      ["YggBlox", `https://github.com/bmttmcbl/YggBlox${utm}`],
+      ["Studs.gg", `https://studs.gg/${utm}`],
+      ["Privacy Policy", `https://github.com/bmttmcbl/YggBlox${utm}#license`],
+      ["Terms of Service", `https://github.com/bmttmcbl/YggBlox/blob/main/LICENSE${utm}`],
     ]) {
-      expect(screen.getByRole("link", { name })).toHaveAttribute("href", `${url}${utm}`);
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", expected);
     }
   });
 

@@ -101,8 +101,8 @@ describe("startup progress", () => {
       />,
     );
     const href =
-      screen.getByRole("link", { name: "Email support@bloxbot.ai" }).getAttribute("href") ?? "";
-    expect(href).toMatch(/^mailto:support@bloxbot\.ai/);
+      screen.getByRole("link", { name: "Report issue on GitHub" }).getAttribute("href") ?? "";
+    expect(href).toMatch(/^https:\/\/github\.com\/bmttmcbl\/YggBlox\/issues\/new\?/);
     expect(decodeURIComponent(href)).toContain("OpenCode did not become healthy");
   });
 

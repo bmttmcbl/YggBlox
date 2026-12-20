@@ -1146,8 +1146,8 @@ function PrivacyTab() {
   );
 }
 
-const PRIVACY_POLICY_URL = "https://bloxbot.ai/privacy";
-const TERMS_URL = "https://bloxbot.ai/terms";
+const PRIVACY_POLICY_URL = "https://github.com/bmttmcbl/YggBlox#license";
+const TERMS_URL = "https://github.com/bmttmcbl/YggBlox/blob/main/LICENSE";
 
 function PrivacyDetails() {
   const deviceId = analyticsDeviceId();
@@ -1181,7 +1181,7 @@ function PrivacyDetails() {
       )}
       <p>
         To access or delete your data, email{" "}
-        <span className="select-text text-foreground">support@bloxbot.ai</span>
+        <span className="select-text text-foreground">github.com/bmttmcbl/YggBlox/issues</span>
         {deviceId ? " with this ID." : "."}
       </p>
       <div className="flex gap-3">
@@ -1213,7 +1213,7 @@ function PrivacyDetails() {
 type UpdateCheckStatus = "idle" | "checking" | "available" | "downloading" | "up-to-date" | "error";
 
 const ABOUT_LINKS = [
-  { name: "Paralov", url: appLink("https://paralov.com", "about"), icon: Building2 },
+  { name: "YggBlox", url: appLink("https://github.com/bmttmcbl/YggBlox", "about"), icon: Building2 },
   { name: "Studs.gg", url: appLink("https://studs.gg", "about"), icon: Globe },
   { name: "Privacy Policy", url: appLink(PRIVACY_POLICY_URL, "about"), icon: Shield },
   { name: "Terms of Service", url: appLink(TERMS_URL, "about"), icon: FileText },
@@ -1418,7 +1418,7 @@ function AboutTab({ appVersion }: { appVersion: string | null }) {
         <div className="mb-1.5 text-xs font-medium text-muted-foreground">Links</div>
         <div className="space-y-1.5">
           <a
-            href={appLink("https://bloxbot.ai", "about")}
+            href={appLink("https://github.com/bmttmcbl/YggBlox", "about")}
             target="_blank"
             rel="noreferrer"
             className="flex h-9 w-full items-center gap-2 rounded-lg border bg-card px-3.5 text-xs transition-colors hover:bg-accent"
@@ -1440,7 +1440,7 @@ function AboutTab({ appVersion }: { appVersion: string | null }) {
             Website
           </a>
           <a
-            href="https://github.com/paralov/app-bloxbot-ai"
+            href="https://github.com/bmttmcbl/YggBlox"
             target="_blank"
             rel="noreferrer"
             className="flex h-9 w-full items-center gap-2 rounded-lg border bg-card px-3.5 text-xs transition-colors hover:bg-accent"

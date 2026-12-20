@@ -7,13 +7,13 @@
   "main": "dist-electron/main/main.js",
   "license": "MIT",
   "author": {
-    "name": "OscarWoHA",
-    "email": "3245494+OscarWoHA@users.noreply.github.com"
+    "name": "bmttmcbl",
+    "email": "bmttmcbl@users.noreply.github.com"
   },
-  "homepage": "https://bloxbot.ai",
+  "homepage": "https://github.com/bmttmcbl/YggBlox",
   "repository": {
     "type": "git",
-    "url": "https://github.com/paralov/app-bloxbot-ai.git"
+    "url": "https://github.com/bmttmcbl/YggBlox.git"
   },
   "scripts": {
     "dev": "vite",
