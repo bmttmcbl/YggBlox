@@ -677,7 +677,7 @@ function createWindow(): Effect.Effect<void, DesktopMainError> {
 
 const registerAppLifecycle = Effect.sync(() => {
   // Windows drops notifications from an app without this. It matches appId in electron-builder.yml.
-  if (process.platform === "win32") app.setAppUserModelId("local.yggblox.desktop");
+  if (process.platform === "win32") app.setAppUserModelId(app.isPackaged ? "local.yggblox.desktop" : "local.yggblox.dev");
 
   // Opening BloxBot again brings this window forward instead of starting a second copy.
   app.on("second-instance", () => {
