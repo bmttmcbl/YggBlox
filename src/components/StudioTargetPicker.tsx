@@ -294,7 +294,7 @@ export default function StudioTargetPicker({
             {connectSteps}
           </>
         ) : (
-          <div className="max-h-72 overflow-y-auto">
+          <div className="app-scrollbar max-h-72 overflow-y-auto">
             {withoutStudio ? (
               <p className="px-2 pb-1.5 text-xs leading-relaxed text-muted-foreground">
                 This chat isn't using Studio. Choose one to start.

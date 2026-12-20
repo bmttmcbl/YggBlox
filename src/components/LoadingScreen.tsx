@@ -145,7 +145,7 @@ function LoadingScreen({
   }
 
   return (
-    <div className="flex h-full w-full overflow-y-auto px-6 py-10">
+    <div className="app-scrollbar flex h-full w-full overflow-y-auto px-6 py-10">
       <div className="animate-fade-in m-auto flex w-full max-w-sm flex-col items-center">
         {/* BloxBot face  - inline SVG so we can animate individual parts */}
         <YggBloxMark size={80} className={error ? "" : "bloxbot-face"} />

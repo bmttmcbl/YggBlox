@@ -137,7 +137,7 @@ function StudioSetup({
   }
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-y-auto px-6 py-5">
+    <div className="app-scrollbar flex min-h-0 flex-1 overflow-y-auto px-6 py-5">
       {/* m-auto, because centering with flex would cut the top off in a short window. Width sets the
           screenshot's height, so this keeps the whole step in view without scrolling. */}
       <section

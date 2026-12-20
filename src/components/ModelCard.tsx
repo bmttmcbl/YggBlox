@@ -388,7 +388,7 @@ export function ModelCard({ url }: { url: string }) {
   return (
     <section
       aria-label={`Model ${file.name}`}
-      className="mt-2 flex flex-wrap gap-3 rounded-lg border bg-card p-3"
+      className="ygg-card-rim mt-2.5 flex flex-wrap gap-3.5 rounded-xl border border-foreground/12 bg-card/95 p-3.5"
     >
       <div className="w-[148px] flex-none">
         {previewFailed ? (
@@ -396,7 +396,7 @@ export function ModelCard({ url }: { url: string }) {
             Couldn't draw a preview. Open the file to check it before you upload.
           </p>
         ) : (
-          <Suspense fallback={<div className="h-[124px] w-[148px] rounded-md bg-muted" />}>
+          <Suspense fallback={<div className="h-[124px] w-[148px] rounded-lg border border-border/60 bg-muted/70" />}>
             <ModelPreview
               data={file.data}
               kind={file.kind}

@@ -300,41 +300,65 @@ function ToolRow({
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const isThought = Icon === Brain;
   const tone = failed ? "text-destructive" : "text-muted-foreground";
+  const nodeRing = failed
+    ? "border-destructive/40 bg-destructive/10 text-destructive"
+    : running
+      ? "border-foreground/30 bg-card text-foreground shadow-[0_0_8px_color-mix(in_oklch,var(--foreground)_20%,transparent)]"
+      : "border-border/80 bg-card/85 text-foreground/75 group-hover:border-foreground/25 group-hover:text-foreground";
   const summary = (
     <>
-      <Icon aria-hidden="true" size={13} className="shrink-0 opacity-70" />
-      <span className={`shrink-0 ${running ? "text-shimmer" : ""}`}>{label}</span>
+      <span
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${nodeRing}`}
+      >
+        {isThought ? (
+          <YggBloxMark
+            size={11}
+            variant="glyph"
+            className={running ? "ygg-tree-breathe text-foreground" : "text-current"}
+          />
+        ) : (
+          <Icon aria-hidden="true" size={11} className={running ? "animate-pulse" : ""} />
+        )}
+      </span>
+      <span className={`shrink-0 font-medium ${running ? "text-shimmer" : "text-foreground/85 group-hover:text-foreground"}`}>
+        {label}
+      </span>
       {detail && (
-        <span className="min-w-0 truncate opacity-70" title={detail}>
+        <span className="min-w-0 truncate font-mono text-xs opacity-65" title={detail}>
           {detail}
         </span>
       )}
     </>
   );
   return (
-    <div data-preserve-scroll className="min-w-0">
+    <div data-preserve-scroll className="min-w-0 py-0.5">
       {children ? (
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
-          className={`group flex max-w-full items-center gap-1.5 py-0.5 text-left text-sm transition-colors hover:text-foreground ${tone}`}
+          className={`group flex max-w-full items-center gap-2 rounded-lg border px-1.5 py-1 text-left text-sm transition-all duration-150 ${
+            open
+              ? "border-border/90 bg-card/90 text-foreground"
+              : "border-transparent hover:border-border/70 hover:bg-card/65"
+          } ${tone}`}
         >
           {summary}
           <ChevronRight
             aria-hidden="true"
             size={12}
-            className={`shrink-0 opacity-0 transition-transform group-hover:opacity-70 group-focus-visible:opacity-70 ${open ? "rotate-90 opacity-70" : ""}`}
+            className={`ml-0.5 shrink-0 opacity-40 transition-transform duration-150 group-hover:opacity-90 group-focus-visible:opacity-90 ${open ? "rotate-90 opacity-90" : ""}`}
           />
         </button>
       ) : (
-        <div className={`flex max-w-full items-center gap-1.5 py-0.5 text-sm ${tone}`}>
+        <div className={`flex max-w-full items-center gap-2 px-1.5 py-1 text-sm ${tone}`}>
           {summary}
         </div>
       )}
       {open && children && (
-        <div className="animate-disclosure-expand mb-1 ml-1.5 mt-1 min-w-0 border-l pl-3">
+        <div className="animate-disclosure-expand ygg-branch-rail ygg-card-rim mb-1.5 ml-4 mt-1 min-w-0 rounded-r-lg border border-border/70 bg-card/55 px-3 py-2">
           {children}
         </div>
       )}
@@ -1306,7 +1330,7 @@ function ChatMessages() {
   const virtualItems = virtualizer.getVirtualItems();
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div className="ygg-stage-glow relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         aria-hidden="true"

@@ -202,7 +202,7 @@ export function Inspector({
   };
 
   return (
-    <div className="h-[42%] shrink-0 overflow-y-auto border-t bg-card/60">
+    <div className="app-scrollbar h-[42%] shrink-0 overflow-y-auto border-t border-border/80 bg-card/75">
       <div className="sticky top-0 z-10 flex items-center border-b bg-card/95 px-2 py-1.5 backdrop-blur-sm">
         <div role="tablist" aria-label="Object details" className="flex flex-1 gap-0.5">
           <InspectorTabButton tab="properties" current={tab} onSelect={setTab}>

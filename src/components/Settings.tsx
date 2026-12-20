@@ -286,7 +286,7 @@ function Settings({ onClose }: SettingsProps) {
         </div>
 
         {/* Content area */}
-        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto rounded-t-xl border-x border-t bg-background">
+        <div className="app-scrollbar ygg-card-rim min-h-0 min-w-0 flex-1 overflow-y-auto rounded-t-xl border-x border-t bg-background">
           {tab === "providers" && <ProvidersTab />}
           {tab === "threeD" && <ThreeDToolsTab />}
           {tab === "appearance" && <AppearanceTab />}

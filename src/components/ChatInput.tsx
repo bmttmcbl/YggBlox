@@ -826,6 +826,12 @@ function ChatInput({
           data-composer=""
           className={`ygg-composer-shell relative rounded-2xl border border-foreground/12 bg-card transition-all duration-150 focus-within:border-foreground/30 ${isDragging ? "ring-2 ring-blue-400 border-blue-300 bg-blue-50/30" : ""}`}
         >
+          {isBusy && (
+            <div
+              className="ygg-stream-line pointer-events-none absolute inset-x-4 top-0 h-[1.5px] rounded-full"
+              aria-hidden="true"
+            />
+          )}
           {attachments.length > 0 && (
             <div className="flex gap-2 overflow-x-auto px-3 pt-2 pb-1">
               {attachments.map((a, idx) => (
@@ -959,7 +965,7 @@ function ChatInput({
                     onChange={setModelSearch}
                     placeholder="Search models..."
                   />
-                  <div ref={showSelected} className="relative min-h-0 flex-1 overflow-y-auto p-1">
+                  <div ref={showSelected} className="app-scrollbar relative min-h-0 flex-1 overflow-y-auto p-1">
                     {modelsByProvider.map(([id, group]) => renderProviderGroup(id, group))}
                     {modelsByProvider.length === 0 && (
                       <MenuLabel className="text-center">

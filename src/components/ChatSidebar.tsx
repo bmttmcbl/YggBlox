@@ -284,7 +284,7 @@ const ChatSidebar = memo(function ChatSidebar({
             <div className="flex items-center gap-2">
               <YggBloxMark size={16} variant="glyph" className="text-foreground" />
               <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">YggBlox</span>
-              <span className="rounded border border-border/80 bg-card/80 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">Chats</span>
+              <span className="text-[11px] font-medium text-muted-foreground/70">Chats</span>
             </div>
             <div className="flex items-center gap-0.5">
               <button
@@ -327,7 +327,7 @@ const ChatSidebar = memo(function ChatSidebar({
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto overflow-x-hidden py-1">
+          <div className="app-scrollbar flex-1 overflow-y-auto overflow-x-hidden py-1">
             {activeSessions.length === 0 && snoozedSessions.length === 0 && (
               <div className="animate-fade-in px-3 py-6 text-center text-xs text-muted-foreground">
                 No sessions yet.
@@ -502,7 +502,7 @@ const ChatSidebar = memo(function ChatSidebar({
               </button>
 
               {snoozedExpanded && (
-                <div className="max-h-40 overflow-y-auto overflow-x-hidden pb-1">
+                <div className="app-scrollbar max-h-40 overflow-y-auto overflow-x-hidden pb-1">
                   {snoozedSessions.map((session) => (
                     <div
                       key={session.id}

@@ -585,7 +585,7 @@ export async function sendModelToPlace(url: string, deps: SendModelDeps): Promis
           request: {
             assetType: "Model",
             displayName: file.name,
-            description: "Made with BloxBot",
+            description: "Made with YggBlox",
             creationContext: { creator },
           },
         }),

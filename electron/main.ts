@@ -126,7 +126,7 @@ class DesktopMainError extends Data.TaggedError("DesktopMainError")<{
 }> {}
 
 const studioMcpBrokerLayer = makeStudioMcpBrokerLayer({
-  workspace: join(app.getPath("home"), "BloxBot"),
+  workspace: join(app.getPath("home"), "YggBloxWorkspace"),
   localAppData: process.env.LOCALAPPDATA,
   comSpec: process.env.ComSpec,
   systemRoot: process.env.SystemRoot,
@@ -147,7 +147,7 @@ const openCodeRuntime = ManagedRuntime.make(
       binaryCacheDirectory: openCodeBinaryDirectory,
       // Chromium's network stack, which trusts the certificates installed on the system.
       fetchWithSystemCertificates: (url, init) => net.fetch(url, init),
-      workspace: join(app.getPath("home"), "BloxBot"),
+      workspace: join(app.getPath("home"), "YggBloxWorkspace"),
       loadSystemPrompt: () =>
         loadConfig.pipe(
           Effect.map((config) => config.systemPrompt),
@@ -275,7 +275,7 @@ const StudioKeySchema = Schema.String.pipe(Schema.minLength(1), Schema.maxLength
 /** Runs a read against Studio through the broker, keeping Studio's error text for the renderer. */
 // OpenCode runs with XDG_CONFIG_HOME inside the workspace (see services/OpenCode.ts).
 const openCodeConfigDirectory = () =>
-  join(app.getPath("home"), "BloxBot", ".opencode", "config", "opencode");
+  join(app.getPath("home"), "YggBloxWorkspace", ".opencode", "config", "opencode");
 
 const queryStudio = <A>(query: (callTool: CallStudioTool) => Promise<A>) =>
   openCodeRuntime.runPromise(
@@ -407,7 +407,7 @@ const registerIpcHandlers = Effect.sync(() => {
     ),
   );
   ipcMain.handle(channels.openNotificationSettings, () => {
-    const url = notificationSettingsUrl(process.platform, "ai.bloxbot.desktop");
+    const url = notificationSettingsUrl(process.platform, "local.yggblox.desktop");
     return url ? shell.openExternal(url) : undefined;
   });
   ipcMain.handle(channels.showSystemNotification, (_event, input: unknown) =>
@@ -531,7 +531,7 @@ const registerIpcHandlers = Effect.sync(() => {
     { result: Promise<ModelUploadResult>; urls: Set<string> }
   >();
   ipcMain.handle(channels.getUploadAccess, async (_event, studioKey: unknown, modelUrl: unknown) => {
-    const modelsFolder = join(app.getPath("home"), "BloxBot", "Models");
+    const modelsFolder = join(app.getPath("home"), "YggBloxWorkspace", "Models");
     await mkdir(modelsFolder, { recursive: true }).catch(() => {});
     const folder = (typeof modelUrl === "string" ? modelFolder(modelUrl) : null) ?? modelsFolder;
     const details = await queryStudio((callTool) =>
