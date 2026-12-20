@@ -16,7 +16,7 @@ describe("StudioSetup", () => {
     );
 
     expect(
-      screen.getByText(/BloxBot can't find Roblox Studio\. Install or update it/),
+      screen.getByText(/YggBlox can't find Roblox Studio\. Install or update it/),
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Get Roblox Studio" })).toHaveAttribute(
       "href",

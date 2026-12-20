@@ -36,7 +36,7 @@ export const STUDIO_SETUP_STEPS = [
 
 const PROBLEM_COPY: Record<StudioMcpProblem, string> = {
   not_installed:
-    "BloxBot can't find Roblox Studio. Install or update it, then follow the steps above.",
+    "YggBlox can't find Roblox Studio. Install or update it, then follow the steps above.",
   helper_missing:
     "Roblox Studio isn't ready to connect yet. Open Roblox Studio and let it finish starting, or update it, then follow the steps above.",
   unavailable:
@@ -46,7 +46,7 @@ const PROBLEM_COPY: Record<StudioMcpProblem, string> = {
 interface StudioSetupProps {
   connected: boolean;
   checking: boolean;
-  /** Set when BloxBot knows why it can't reach Studio's MCP helper. */
+  /** Set when YggBlox knows why it can't reach Studio's MCP helper. */
   problem?: StudioMcpProblem | null;
   onCheck: () => void;
   onContinue: () => void;
@@ -121,7 +121,7 @@ function StudioSetup({
           <p className="mt-2 text-sm text-muted-foreground">
             {needsChoice
               ? "Choose which place this chat should work in."
-              : "BloxBot is in the driver's seat. You're ready to build."}
+              : "YggBlox is in the driver's seat. You're ready to build."}
           </p>
           <button
             ref={continueRef}
@@ -146,7 +146,7 @@ function StudioSetup({
         aria-labelledby="studio-setup-title"
       >
         <header className="flex items-center gap-4">
-          <BloxBotFace />
+          <YggBloxFace />
           <div className="flex-1">
             <p className="text-xs font-medium text-muted-foreground">One tiny setup</p>
             <h1
@@ -338,7 +338,7 @@ function StudioScreenshot({ step, image, alt }: { step: number; image: string; a
   );
 }
 
-function BloxBotFace() {
+function YggBloxFace() {
   return (
     <YggBloxMark size={52} className="bloxbot-face shrink-0" />
   );

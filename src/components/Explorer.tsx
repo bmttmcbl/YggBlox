@@ -201,13 +201,22 @@ const TreeRow = memo(function TreeRow({
           style={{ left: `${15 + level * 14}px` }}
         >
           {level === depth - 1 && (
-            <span
-              className={`absolute top-1/2 left-0 h-px w-[6px] -translate-y-1/2 ${
-                isSelected
-                  ? "bg-foreground/40"
-                  : "bg-foreground/[0.11] group-hover:bg-foreground/25"
-              }`}
-            />
+            <>
+              <span
+                className={`absolute top-1/2 left-0 h-px w-[6px] -translate-y-1/2 ${
+                  isSelected
+                    ? "bg-foreground/55"
+                    : "bg-foreground/[0.14] group-hover:bg-foreground/30"
+                }`}
+              />
+              <span
+                className={`absolute top-1/2 -left-[1px] h-[3px] w-[3px] -translate-y-1/2 rounded-full transition-colors ${
+                  isSelected
+                    ? "bg-foreground"
+                    : "bg-foreground/25 group-hover:bg-foreground/60"
+                }`}
+              />
+            </>
           )}
         </span>
       ))}

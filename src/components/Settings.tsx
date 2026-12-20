@@ -51,12 +51,12 @@ const POPULAR_PROVIDERS = [
 /** OpenCode Zen with only the built-in free models. */
 const isFreeZen = isFreeTier;
 
-/** OpenCode Zen with a key added in BloxBot, which falls back to the free models when removed. */
+/** OpenCode Zen with a key added in YggBlox, which falls back to the free models when removed. */
 function hasZenKey(provider: ProviderInfo): boolean {
   return provider.id === "opencode" && provider.source === "api";
 }
 
-/** OpenCode Zen with a key from the environment or config, which BloxBot can't remove. */
+/** OpenCode Zen with a key from the environment or config, which YggBlox can't remove. */
 function hasOutsideZenKey(provider: ProviderInfo): boolean {
   return provider.id === "opencode" && !isFreeZen(provider) && !hasZenKey(provider);
 }
@@ -361,7 +361,7 @@ function ProvidersTab() {
       } catch {
         result = {
           ok: false,
-          message: "BloxBot couldn't run the check. Try again.",
+          message: "YggBlox couldn't run the check. Try again.",
           keyRejected: false,
           modelName: model.name,
         };
@@ -622,7 +622,7 @@ function ProvidersTab() {
                       onOpenChange={(open) => setCheckPickerFor(open ? provider.id : null)}
                       onCheck={(model) => runCheck(provider, model)}
                     />
-                    {/* The free models can't be disconnected, and BloxBot can't
+                    {/* The free models can't be disconnected, and YggBlox can't
                         remove a Zen key it didn't store. */}
                     {isFreeZen(provider) || hasOutsideZenKey(provider) ? null : (
                       <button
@@ -864,7 +864,7 @@ function InstructionsTab() {
     <div className="mx-auto w-full max-w-md px-4 py-6 @xl:px-6 @xl:py-8">
       <h4 className="text-lg font-medium text-foreground">Instructions</h4>
       <p className="mt-1 text-xs text-muted-foreground">
-        What BloxBot should always keep in mind, in every chat.
+        What YggBlox should always keep in mind, in every chat.
       </p>
 
       <textarea
@@ -951,7 +951,7 @@ function SystemPromptSection({ chatRunning }: { chatRunning: boolean }) {
       {open && (
         <>
           <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
-            Not recommended. BloxBot can get worse at Studio work, and your next message costs more
+            Not recommended. YggBlox can get worse at Studio work, and your next message costs more
             because the AI has to rebuild its cache. Use Instructions instead.
           </p>
 
@@ -1036,7 +1036,7 @@ function NotificationsTab() {
     <div className="mx-auto w-full max-w-md px-4 py-6 @xl:px-6 @xl:py-8">
       <h4 className="text-lg font-medium text-foreground">Notifications</h4>
       <p className="mt-1 text-xs text-muted-foreground">
-        Sent while BloxBot isn't the app in front.
+        Sent while YggBlox isn't the app in front.
       </p>
 
       <div className="mt-6">
@@ -1106,7 +1106,7 @@ function PrivacyTab() {
       <h4 className="text-lg font-medium text-foreground">Privacy</h4>
       <p className="mt-1 text-xs text-muted-foreground">
         We use app usage and error reports, not linked to your name, to fix bugs and improve
-        BloxBot.
+        YggBlox.
       </p>
 
       <div className="mt-6 rounded-lg border bg-card p-3.5">

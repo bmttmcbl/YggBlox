@@ -443,6 +443,22 @@ function Chat() {
                   className="pointer-events-none absolute -inset-7 rounded-full bg-foreground/[0.06] blur-xl"
                   aria-hidden="true"
                 />
+                <svg
+                  className="ygg-orbit-cw pointer-events-none absolute h-24 w-24 text-foreground/20"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
+                </svg>
+                <svg
+                  className="ygg-orbit-ccw pointer-events-none absolute h-24 w-24 scale-125 text-foreground/12"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="0.6" strokeDasharray="12 10 2 10" />
+                </svg>
                 <YggBloxMark size={60} className="relative drop-shadow-md" />
               </div>
               <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-muted-foreground/80">

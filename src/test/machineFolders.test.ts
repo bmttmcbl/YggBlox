@@ -31,24 +31,24 @@ function fakeFileSystem(present: string[], renameError?: Error, files: string[] 
 describe("engineFolder", () => {
   it("uses this computer's folder on Windows", () => {
     const { fileSystem, renames } = fakeFileSystem([]);
-    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\opencode`);
+    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\opencode`);
     expect(renames).toEqual([]);
   });
 
   it("moves an engine an earlier version downloaded, so it isn't downloaded again", () => {
     const { fileSystem, renames } = fakeFileSystem([`${USER_DATA}\\opencode`]);
-    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\opencode`);
-    expect(renames).toEqual([[`${USER_DATA}\\opencode`, `${LOCAL}\\bloxbot\\opencode`]]);
+    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\opencode`);
+    expect(renames).toEqual([[`${USER_DATA}\\opencode`, `${LOCAL}\\yggblox\\opencode`]]);
   });
 
   it("moves a file where the new folder should be aside, then moves the engine over", () => {
     const { fileSystem, renames } = fakeFileSystem([`${USER_DATA}\\opencode`], undefined, [
-      `${LOCAL}\\bloxbot\\opencode`,
+      `${LOCAL}\\yggblox\\opencode`,
     ]);
-    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\opencode`);
-    expect(renames[0]?.[0]).toBe(`${LOCAL}\\bloxbot\\opencode`);
+    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\opencode`);
+    expect(renames[0]?.[0]).toBe(`${LOCAL}\\yggblox\\opencode`);
     expect(renames[0]?.[1]).toMatch(/opencode\.bak-\d+$/);
-    expect(renames[1]).toEqual([`${USER_DATA}\\opencode`, `${LOCAL}\\bloxbot\\opencode`]);
+    expect(renames[1]).toEqual([`${USER_DATA}\\opencode`, `${LOCAL}\\yggblox\\opencode`]);
   });
 
   it("keeps using the old folder when it can't be moved", () => {
@@ -60,9 +60,9 @@ describe("engineFolder", () => {
   it("leaves the old folder alone once the new one exists", () => {
     const { fileSystem, renames } = fakeFileSystem([
       `${USER_DATA}\\opencode`,
-      `${LOCAL}\\bloxbot\\opencode`,
+      `${LOCAL}\\yggblox\\opencode`,
     ]);
-    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\opencode`);
+    expect(engineFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\opencode`);
     expect(renames).toEqual([]);
   });
 
@@ -98,21 +98,21 @@ describe("a blocked or obstructed folder", () => {
 describe("blenderToolsFolder", () => {
   it("moves a file where the new folder should be aside", () => {
     const { fileSystem, renames } = fakeFileSystem([], undefined, [
-      `${LOCAL}\\bloxbot\\blender-tools`,
+      `${LOCAL}\\yggblox\\blender-tools`,
     ]);
-    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\blender-tools`);
+    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\blender-tools`);
     expect(renames[0]?.[1]).toMatch(/blender-tools\.bak-\d+$/);
   });
 
   it("keeps the old folder when a file in the way can't be moved", () => {
     const busy = Object.assign(new Error("EPERM"), { code: "EPERM" });
-    const { fileSystem } = fakeFileSystem([], busy, [`${LOCAL}\\bloxbot\\blender-tools`]);
+    const { fileSystem } = fakeFileSystem([], busy, [`${LOCAL}\\yggblox\\blender-tools`]);
     expect(blenderToolsFolder(windows, fileSystem)).toBe(`${USER_DATA}\\blender-tools`);
   });
 
   it("puts a new setup in this computer's folder on Windows", () => {
     const { fileSystem } = fakeFileSystem([]);
-    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\blender-tools`);
+    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\blender-tools`);
   });
 
   it("keeps a setup that's already there, since its Python environment can't move", () => {
@@ -126,6 +126,6 @@ describe("blenderToolsFolder", () => {
 
   it("doesn't keep a folder a failed setup left behind", () => {
     const { fileSystem } = fakeFileSystem([`${USER_DATA}\\blender-tools`]);
-    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\bloxbot\\blender-tools`);
+    expect(blenderToolsFolder(windows, fileSystem)).toBe(`${LOCAL}\\yggblox\\blender-tools`);
   });
 });

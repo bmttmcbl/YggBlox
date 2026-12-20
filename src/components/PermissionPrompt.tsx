@@ -48,7 +48,7 @@ export function describePermission(permission: string): Description {
   }
   if (permission.endsWith("open_cloud_invoke")) {
     return {
-      title: "Let BloxBot change things on Roblox?",
+      title: "Let YggBlox change things on Roblox?",
       detail:
         "This uses Open Cloud, within what you've turned on in Studio's MCP Permissions. It can reach your game beyond this place, and uploads are permanent.",
       icon: Cloud,
@@ -89,7 +89,7 @@ export const PermissionPrompt = memo(function PermissionPrompt({
 
   return (
     <section
-      aria-label="BloxBot needs your permission"
+      aria-label="YggBlox needs your permission"
       className="animate-fade-in-up my-2 rounded-lg border bg-card p-3"
     >
       <div className="flex items-start gap-3">

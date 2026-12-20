@@ -77,7 +77,7 @@ export function buildUploadSteps(access: UploadAccess, folderRefused = false): S
           id: "studio",
           title: "Open your place in Studio",
           done: hasStudio,
-          how: "Open the place you're building, and BloxBot will find it.",
+          how: "Open the place you're building, and YggBlox will find it.",
         },
     {
       id: "published",
@@ -108,7 +108,7 @@ export function buildUploadSteps(access: UploadAccess, folderRefused = false): S
       how: (
         <>
           {OPEN_PERMISSIONS} Under <Strong>Publish &amp; manage assets</Strong>, open its
-          capabilities and allow <Strong>asset:read</Strong>. It lets BloxBot see when an upload has
+          capabilities and allow <Strong>asset:read</Strong>. It lets YggBlox see when an upload has
           finished.
         </>
       ),
@@ -126,16 +126,16 @@ export function buildUploadSteps(access: UploadAccess, folderRefused = false): S
               {OPEN_PERMISSIONS} Under <Strong>Publish &amp; manage assets</Strong>,{" "}
             </>
           )}
-          allow <Strong>asset:write</Strong>. It lets BloxBot upload a model when you press Upload.
+          allow <Strong>asset:write</Strong>. It lets YggBlox upload a model when you press Upload.
         </>
       ),
     },
     state === "folder_unwritable"
       ? {
           id: "folder",
-          title: "Let BloxBot save in the models folder",
+          title: "Let YggBlox save in the models folder",
           done: false,
-          how: "Uploads send a copy saved next to the model, and BloxBot can't save in this folder. Allow changes to it:",
+          how: "Uploads send a copy saved next to the model, and YggBlox can't save in this folder. Allow changes to it:",
         }
       : {
           id: "folder",
@@ -152,7 +152,7 @@ export function buildUploadSteps(access: UploadAccess, folderRefused = false): S
 }
 
 /**
- * Only Studio can grant these, so BloxBot can't do them for someone. What it can do is watch, tick
+ * Only Studio can grant these, so YggBlox can't do them for someone. What it can do is watch, tick
  * each one off as it happens, and always show the very next thing to click.
  */
 export function UploadChecklist({

@@ -191,7 +191,7 @@ describe("StudioTargetPicker", () => {
     renderPicker();
     fireEvent.click(await screen.findByRole("button", { name: /No Studio/ }));
     expect(screen.getByText(STUDIO_SETUP_STEPS[0].description)).toBeVisible();
-    expect(screen.getByText("BloxBot connects on its own once Studio is ready.")).toBeVisible();
+    expect(screen.getByText("YggBlox connects on its own once Studio is ready.")).toBeVisible();
 
     discoverStudioTargets.mockRejectedValueOnce(new Error("offline"));
     fireEvent.click(screen.getByRole("button", { name: "Refresh" }));

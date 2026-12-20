@@ -36,7 +36,7 @@ describe("GitHub star callout", () => {
     await recordPromptSent(Promise.resolve());
     await maybeShowStarCallout();
     expect(message).toHaveBeenCalledOnce();
-    expect(message.mock.calls[0][0]).toBe("Enjoying BloxBot?");
+    expect(message.mock.calls[0][0]).toBe("Enjoying YggBlox?");
 
     await maybeShowStarCallout();
     expect(message).toHaveBeenCalledOnce();

@@ -310,8 +310,14 @@ function ToolRow({
   const summary = (
     <>
       <span
-        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${nodeRing}`}
+        className={`relative flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${nodeRing}`}
       >
+        {running && (
+          <span
+            className="ygg-orbit-fast pointer-events-none absolute -inset-[3px] rounded-lg border border-dashed border-foreground/35"
+            aria-hidden="true"
+          />
+        )}
         {isThought ? (
           <YggBloxMark
             size={11}
@@ -1147,6 +1153,14 @@ const UserPartsView = memo(
 
 // ── Message bubble ─────────────────────────────────────────────────────
 
+function hasVisibleAssistantPart(parts: Part[]): boolean {
+  return parts.some(
+    (part) =>
+      part.type === "tool" ||
+      ((part.type === "text" || part.type === "reasoning") && Boolean(part.text)),
+  );
+}
+
 const MessageBubble = memo(function MessageBubble({
   messageId,
   isLatest,
@@ -1171,7 +1185,7 @@ const MessageBubble = memo(function MessageBubble({
           <UserPartsView parts={msg.parts} />
         ) : (
           <div className="space-y-1">
-            {msg.parts.length === 0 &&
+            {!hasVisibleAssistantPart(msg.parts) &&
               msg.info.role === "assistant" &&
               !msg.info.error &&
               !msg.info.time.completed && <BloxBotThinking />}
@@ -1313,6 +1327,22 @@ function ChatMessages() {
               className="pointer-events-none absolute -inset-6 rounded-full bg-foreground/[0.06] blur-xl"
               aria-hidden="true"
             />
+            <svg
+                  className="ygg-orbit-cw pointer-events-none absolute h-20 w-20 text-foreground/20"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
+                </svg>
+                <svg
+                  className="ygg-orbit-ccw pointer-events-none absolute h-20 w-20 scale-125 text-foreground/12"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="0.6" strokeDasharray="12 10 2 10" />
+                </svg>
             <YggBloxMark size={52} className="relative drop-shadow-md" />
           </div>
           <div className="mb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground/80">

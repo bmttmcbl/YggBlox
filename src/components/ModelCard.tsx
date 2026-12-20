@@ -34,7 +34,7 @@ const FAILURES: Record<ModelUploadFailure, string> = {
   rate_limited: "Roblox asked BloxBot to slow down. Try again in a minute.",
   file_rejected: "Roblox refused the file. Ask for it to be exported again.",
   folder_unwritable:
-    "BloxBot can't save in this file's folder, so nothing was uploaded. Allow changes to the folder, then try again.",
+    "YggBlox can't save in this file's folder, so nothing was uploaded. Allow changes to the folder, then try again.",
   other_owner:
     "This game has a different owner, and its upload isn't on Roblox for them yet, so nothing was added. Uploading it for this game makes a new asset.",
   place_changed:
@@ -228,7 +228,7 @@ export function ModelCard({ url }: { url: string }) {
             unanchored and away from where you want them.
           </p>
           {askedToFix ? (
-            <p className="text-xs text-muted-foreground">Asked BloxBot to fix it.</p>
+            <p className="text-xs text-muted-foreground">Asked YggBlox to fix it.</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               <button
@@ -257,7 +257,7 @@ export function ModelCard({ url }: { url: string }) {
             Roblox rejected it
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            It wasn't added to your place, and BloxBot won't send this file again. Roblox may also
+            It wasn't added to your place, and YggBlox won't send this file again. Roblox may also
             warn your account, so check your Roblox messages.
           </p>
         </>

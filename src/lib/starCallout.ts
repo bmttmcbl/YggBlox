@@ -50,7 +50,7 @@ export async function maybeShowStarCallout(): Promise<void> {
 export async function showStarCallout(): Promise<void> {
   const { starCalloutShown } = await loadConfig();
   if (starCalloutShown) return;
-  notify.message("Enjoying BloxBot?", {
+  notify.message("Enjoying YggBlox?", {
     name: "github_star",
     id: "github-star-callout",
     className: "card-toast",

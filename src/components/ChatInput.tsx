@@ -828,7 +828,7 @@ function ChatInput({
         >
           {isBusy && (
             <div
-              className="ygg-stream-line pointer-events-none absolute inset-x-4 top-0 h-[1.5px] rounded-full"
+              className="ygg-stream-line pointer-events-none absolute inset-x-3 top-0 h-[2px] rounded-full shadow-[0_0_8px_color-mix(in_oklch,var(--foreground)_40%,transparent)]"
               aria-hidden="true"
             />
           )}

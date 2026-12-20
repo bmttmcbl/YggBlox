@@ -41,7 +41,7 @@ const pathsFor = (platform: NodeJS.Platform) => (platform === "win32" ? win32 : 
 
 /** The folder for name on this computer, or null where userData is already the right place. */
 function machineFolder({ platform, localAppData }: MachineFolderOptions, name: string) {
-  return platform === "win32" && localAppData ? win32.join(localAppData, "bloxbot", name) : null;
+  return platform === "win32" && localAppData ? win32.join(localAppData, "yggblox", name) : null;
 }
 
 /**

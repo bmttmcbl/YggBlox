@@ -317,7 +317,7 @@ describe("User journeys", () => {
 
     render(<TestApp client={client} queryClient={queryClient} />);
 
-    const noticeTitle = await screen.findByText("BloxBot shares AI usage data");
+    const noticeTitle = await screen.findByText("YggBlox shares AI usage data");
     expect(noticeTitle).toBeVisible();
     expect(noticeTitle.closest("[data-sonner-toast]")).toHaveClass("card-toast");
     await expect(desktop.loadConfig()).resolves.toMatchObject({
@@ -349,7 +349,7 @@ describe("User journeys", () => {
     await waitFor(() =>
       expect(desktop.loadConfig()).resolves.toMatchObject({ analyticsNoticeVersion: 2 }),
     );
-    expect(screen.queryByText("BloxBot shares AI usage data")).not.toBeInTheDocument();
+    expect(screen.queryByText("YggBlox shares AI usage data")).not.toBeInTheDocument();
     await expect(desktop.loadConfig()).resolves.toMatchObject({
       detailedAnalytics: "disabled",
       analyticsNoticeVersion: 2,
@@ -365,7 +365,7 @@ describe("User journeys", () => {
 
     fireEvent.click(await screen.findByText("Settings"));
     fireEvent.click(await screen.findByRole("button", { name: "Privacy" }));
-    expect(screen.queryByText("BloxBot shares AI usage data")).not.toBeInTheDocument();
+    expect(screen.queryByText("YggBlox shares AI usage data")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
       "href",
       "https://bloxbot.ai/privacy?utm_source=bloxbot&utm_medium=desktop_app&utm_campaign=app_links&utm_content=privacy",
@@ -864,7 +864,7 @@ describe("User journeys", () => {
     // The permission prompt should appear (populated by selectSession from SDK response)
     await waitFor(() => {
       expect(
-        screen.getByRole("region", { name: "BloxBot needs your permission" }),
+        screen.getByRole("region", { name: "YggBlox needs your permission" }),
       ).toBeInTheDocument();
       expect(screen.getByText("Run this command?")).toBeInTheDocument();
     });

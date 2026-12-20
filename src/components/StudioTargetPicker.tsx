@@ -180,7 +180,7 @@ export default function StudioTargetPicker({
       </ol>
       {withoutStudio ? null : (
         <p className="pt-1.5 text-xs leading-relaxed text-muted-foreground">
-          BloxBot connects on its own once Studio is ready.
+          YggBlox connects on its own once Studio is ready.
         </p>
       )}
       {showMeHow}

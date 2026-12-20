@@ -25,8 +25,8 @@ vi.mock("@/lib/desktop", () => ({
       state: "no_studio",
       readOn: false,
       writeOn: false,
-      folder: "/home/BloxBot/Models",
-      folderUrl: "file:///home/BloxBot/Models",
+      folder: "/home/YggBlox/Models",
+      folderUrl: "file:///home/YggBlox/Models",
     }),
     onBlenderSetupProgress: (listener: (progress: unknown) => void) => {
       mocks.listener = listener;
@@ -69,7 +69,7 @@ describe("ThreeDToolsTab", () => {
     expect(await screen.findByRole("button", { name: "Set up Blender" })).toBeVisible();
     expect(screen.getByText(/1\.1 GB once installed/)).toBeVisible();
     expect(screen.getByText(/runs code the AI writes/)).toBeVisible();
-    expect(screen.getByText(/BloxBot earns nothing/)).toBeVisible();
+    expect(screen.getByText(/YggBlox earns nothing/)).toBeVisible();
   });
 
   it("shows how far setup has got, and has OpenCode pick it up", async () => {
@@ -100,7 +100,7 @@ describe("ThreeDToolsTab", () => {
 
     await waitFor(() =>
       expect(mocks.success).toHaveBeenCalledWith("Blender is ready", {
-        description: "Restart BloxBot so the AI can use it.",
+        description: "Restart YggBlox so the AI can use it.",
       }),
     );
     expect(screen.queryByRole("alert")).toBeNull();

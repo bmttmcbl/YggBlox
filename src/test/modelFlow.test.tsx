@@ -470,7 +470,7 @@ describe("the upload click", () => {
     expect(sent.text).toContain("don't upload the model again");
     expect(sent.studioTargetReference).toBe("route it here");
     expect(screen.queryByRole("button", { name: "Fix size and placement" })).toBeNull();
-    expect(screen.getByText("Asked BloxBot to fix it.")).toBeTruthy();
+    expect(screen.getByText("Asked YggBlox to fix it.")).toBeTruthy();
   });
 
   it("sends the fix to the place it uploaded to, even if another's chosen since", async () => {
@@ -613,7 +613,7 @@ describe("the permission prompt", () => {
       expect(describePermission(tool).everyTime).toBe(true);
     }
     expect(describePermission("roblox-studio_open_cloud_invoke").title).toBe(
-      "Let BloxBot change things on Roblox?",
+      "Let YggBlox change things on Roblox?",
     );
     expect(describePermission("shell").everyTime).toBeUndefined();
   });
