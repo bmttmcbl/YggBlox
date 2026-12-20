@@ -1,5 +1,5 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { YggBloxMark } from "@/components/YggBloxMark";
+import { YggBloxMark, YggVaultMedallion } from "@/components/YggBloxMark";
 import {
   Bot,
   Brain,
@@ -1322,28 +1322,8 @@ function ChatMessages() {
         <div className="ygg-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <ImageLightbox />
         <div className="animate-fade-in-up relative z-10 text-center">
-          <div className="relative mx-auto mb-4 flex w-fit items-center justify-center">
-            <div
-              className="pointer-events-none absolute -inset-6 rounded-full bg-foreground/[0.06] blur-xl"
-              aria-hidden="true"
-            />
-            <svg
-                  className="ygg-orbit-cw pointer-events-none absolute h-20 w-20 text-foreground/20"
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
-                </svg>
-                <svg
-                  className="ygg-orbit-ccw pointer-events-none absolute h-20 w-20 scale-125 text-foreground/12"
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="0.6" strokeDasharray="12 10 2 10" />
-                </svg>
-            <YggBloxMark size={52} className="relative drop-shadow-md" />
+          <div className="mb-4">
+            <YggVaultMedallion size={46} />
           </div>
           <div className="mb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground/80">
             YggBlox · New Session
@@ -1352,6 +1332,11 @@ function ChatMessages() {
           <p className="mt-2 text-xs text-muted-foreground">
             Ask me to work on your Roblox game, build a small website, or anything else.
           </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">MCP</span>
+            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">LUAU</span>
+            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">BLENDER 3D</span>
+          </div>
         </div>
       </div>
     );

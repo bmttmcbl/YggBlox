@@ -280,7 +280,7 @@ const ChatSidebar = memo(function ChatSidebar({
         </div>
       ) : (
         <>
-          <div className="flex h-11 items-center justify-between px-3">
+          <div className="ygg-sidebar-header flex h-11 items-center justify-between px-3">
             <div className="flex items-center gap-2">
               <YggBloxMark size={16} variant="glyph" className="text-foreground" />
               <span className="text-sm font-semibold tracking-[-0.015em] text-foreground">YggBlox</span>

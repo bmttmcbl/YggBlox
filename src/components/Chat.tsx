@@ -1,5 +1,5 @@
 import { Boxes, Play } from "lucide-react";
-import { YggBloxMark } from "@/components/YggBloxMark";
+import { YggVaultMedallion } from "@/components/YggBloxMark";
 import posthog from "posthog-js/dist/module.full.no-external.js";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -438,28 +438,8 @@ function Chat() {
           <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
             <div className="ygg-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="animate-fade-in-up relative z-10 text-center">
-              <div className="relative mx-auto mb-5 flex w-fit items-center justify-center">
-                <div
-                  className="pointer-events-none absolute -inset-7 rounded-full bg-foreground/[0.06] blur-xl"
-                  aria-hidden="true"
-                />
-                <svg
-                  className="ygg-orbit-cw pointer-events-none absolute h-24 w-24 text-foreground/20"
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="0.8" strokeDasharray="4 6" />
-                </svg>
-                <svg
-                  className="ygg-orbit-ccw pointer-events-none absolute h-24 w-24 scale-125 text-foreground/12"
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="0.6" strokeDasharray="12 10 2 10" />
-                </svg>
-                <YggBloxMark size={60} className="relative drop-shadow-md" />
+              <div className="mb-5">
+                <YggVaultMedallion size={50} />
               </div>
               <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-muted-foreground/80">
                 YggBlox · Studio Engine
@@ -468,6 +448,11 @@ function Chat() {
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 Start a new chat, or pick up where you left off.
               </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">STUDIO MCP · LIVE TREE</span>
+                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">LUAU · PLAYTEST</span>
+                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">BLENDER · GLB/FBX</span>
+              </div>
               <button
                 ref={newChatRef}
                 onClick={() => createSession.mutate()}
