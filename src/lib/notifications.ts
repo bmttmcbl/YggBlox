@@ -7,10 +7,10 @@ import { desktop } from "@/lib/desktop";
 import type { NotificationKinds } from "@/types/desktop";
 
 /**
- * Every message BloxBot shows the user goes through here, so one place decides how it reaches them.
+ * Every message YggBlox shows the user goes through here, so one place decides how it reaches them.
  *
  * - `notify.message/success/error/loading` show a toast. Pass `system` for something that matters
- *   even when BloxBot is in the background, and it also goes to the OS while the window is unfocused.
+ *   even when YggBlox is in the background, and it also goes to the OS while the window is unfocused.
  * - `notify.attention` is for things that happen on their own, like a chat finishing. It shows one
  *   of the two: a toast while the window is focused, otherwise an OS notification.
  *
@@ -83,7 +83,7 @@ function kindOf(name: string): NotificationKind {
   return "app";
 }
 
-/** True while the user is looking at BloxBot rather than at Studio or another app. */
+/** True while the user is looking at YggBlox rather than at Studio or another app. */
 export function isWindowFocused(): boolean {
   return document.hasFocus();
 }
@@ -202,8 +202,8 @@ export const notify = {
    * Mac, the first one is also what makes the system ask for permission.
    */
   async test(): Promise<void> {
-    const shown = await showSystem("notification_test", "BloxBot notifications are working", {
-      body: "This is how BloxBot gets your attention.",
+    const shown = await showSystem("notification_test", "YggBlox notifications are working", {
+      body: "This is how YggBlox gets your attention.",
     });
     if (shown) {
       toast.success("Test notification sent", {
@@ -211,7 +211,7 @@ export const notify = {
       });
       return;
     }
-    toast.error("Notifications are off for BloxBot", {
+    toast.error("Notifications are off for YggBlox", {
       description: "Turn them on in your computer's settings.",
       action: canOpenNotificationSettings()
         ? { label: "Open settings", onClick: openNotificationSettings }

@@ -13,7 +13,7 @@ export async function offerNotificationsOnce(): Promise<void> {
     ? Object.values(notificationKinds).some(Boolean)
     : systemNotifications;
   if (!wanted) return;
-  notify.message("Get a ping when BloxBot's done?", {
+  notify.message("Get a ping when YggBlox's done?", {
     name: "notification_offer",
     id: "notification-offer",
     className: "card-toast",

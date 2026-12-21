@@ -983,7 +983,7 @@ describe("StudioTargetProvider", () => {
     mocks.mcpStatus.mockResolvedValue({ state: "not_installed" });
     render(tree());
     expect(
-      await screen.findByText("error: BloxBot can't find Roblox Studio. Check it's installed."),
+      await screen.findByText("error: YggBlox can't find Roblox Studio. Check it's installed."),
     ).toBeInTheDocument();
   });
 

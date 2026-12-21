@@ -26,7 +26,7 @@ describe("startup progress", () => {
   it("offers an update straight away when one could get someone unstuck", async () => {
     checkForUpdate.mockResolvedValue({ version: "9.9.9", body: null });
 
-    render(<LoadingScreen message="BloxBot couldn't start" error onRetry={() => {}} />);
+    render(<LoadingScreen message="YggBlox couldn't start" error onRetry={() => {}} />);
 
     const install = await screen.findByRole("button", { name: "Install v9.9.9 & restart" });
     expect(install).toBeVisible();
@@ -46,9 +46,9 @@ describe("startup progress", () => {
       "OpenCode exited during startup with code 1",
       "OpenCode stopped unexpectedly with code 1",
     ]) {
-      const presentation = getStartupErrorPresentation(failure, "C:\\BloxBot");
-      expect(presentation.message).toBe("BloxBot couldn't start");
-      expect(presentation.detailPath).toBe("C:\\BloxBot");
+      const presentation = getStartupErrorPresentation(failure, "C:\\YggBlox");
+      expect(presentation.message).toBe("YggBlox couldn't start");
+      expect(presentation.detailPath).toBe("C:\\YggBlox");
     }
   });
 
@@ -76,8 +76,8 @@ describe("startup progress", () => {
     Object.assign(navigator, { clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } });
     render(
       <LoadingScreen
-        message="BloxBot couldn't start"
-        detailPath="C:\\BloxBot"
+        message="YggBlox couldn't start"
+        detailPath="C:\\YggBlox"
         error
         onRetry={() => {}}
       />,
@@ -94,7 +94,7 @@ describe("startup progress", () => {
   it("fills in a report with what happened, for checking before sending", () => {
     render(
       <LoadingScreen
-        message="BloxBot couldn't start"
+        message="YggBlox couldn't start"
         technicalDetail="OpenCode did not become healthy"
         error
         onRetry={() => {}}
@@ -125,13 +125,13 @@ describe("startup progress", () => {
 
   it("says out loud when it finds an update", async () => {
     checkForUpdate.mockResolvedValue({ version: "9.9.9", body: null });
-    render(<LoadingScreen message="BloxBot couldn't start" error onRetry={() => {}} />);
+    render(<LoadingScreen message="YggBlox couldn't start" error onRetry={() => {}} />);
     expect(await screen.findByRole("status")).toHaveTextContent("Update available: v9.9.9");
   });
 
   it("shows Try again was heard", () => {
     const onRetry = vi.fn();
-    render(<LoadingScreen message="BloxBot couldn't start" error onRetry={onRetry} />);
+    render(<LoadingScreen message="YggBlox couldn't start" error onRetry={onRetry} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 
@@ -145,12 +145,12 @@ describe("startup progress", () => {
     Object.assign(navigator, { clipboard: { writeText } });
     const presentation = getStartupErrorPresentation(
       "Install failed (reason: blocked_by_security)",
-      "C:\\BloxBot",
+      "C:\\YggBlox",
     );
     render(<LoadingScreen {...presentation} error onRetry={() => {}} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Copy folder" }));
-    expect(writeText).toHaveBeenCalledWith("C:\\BloxBot");
+    expect(writeText).toHaveBeenCalledWith("C:\\YggBlox");
     expect(await screen.findByRole("button", { name: "Copied" })).toBeVisible();
     expect(
       screen.getByRole("link", { name: "How to add an exclusion in Windows Security" }),
@@ -167,8 +167,8 @@ describe("startup progress", () => {
     });
     render(
       <LoadingScreen
-        message="BloxBot couldn't start"
-        detailPath="C:\\BloxBot"
+        message="YggBlox couldn't start"
+        detailPath="C:\\YggBlox"
         error
         onRetry={() => {}}
       />,
@@ -185,18 +185,18 @@ describe("startup progress", () => {
   it("says what to do about a locked or unreadable database, or a blocked folder", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Windows NT 10.0)");
     const presentation = (reason: string) =>
-      getStartupErrorPresentation(`OpenCode couldn't start (reason: ${reason})`, "C:\\BloxBot");
+      getStartupErrorPresentation(`OpenCode couldn't start (reason: ${reason})`, "C:\\YggBlox");
 
     expect(presentation("database_locked")).toMatchObject({
-      message: "BloxBot couldn't start",
-      detail: expect.stringContaining("Another copy of BloxBot is still open"),
+      message: "YggBlox couldn't start",
+      detail: expect.stringContaining("Another copy of YggBlox is still open"),
     });
     expect(presentation("database_io")).toMatchObject({
-      message: "BloxBot couldn't start",
-      detail: expect.stringContaining("your antivirus may be blocking the BloxBot folder"),
+      message: "YggBlox couldn't start",
+      detail: expect.stringContaining("your antivirus may be blocking the YggBlox folder"),
     });
     expect(presentation("folder_blocked")).toMatchObject({
-      detail: expect.stringContaining("Allow BloxBot in your antivirus"),
+      detail: expect.stringContaining("Allow YggBlox in your antivirus"),
       helpLink: { href: expect.stringContaining("support.microsoft.com") },
     });
     vi.restoreAllMocks();
@@ -208,7 +208,7 @@ describe("startup progress", () => {
       "OpenCode did not become healthy on port 51078 within 60 seconds. Last check: ECONNREFUSED",
     ]) {
       expect(getStartupErrorPresentation(failure)).toMatchObject({
-        message: "BloxBot couldn't start",
+        message: "YggBlox couldn't start",
         detail: expect.stringContaining("Allow this folder in your antivirus or pause your VPN"),
       });
     }
@@ -235,7 +235,7 @@ describe("startup progress", () => {
   it("tells a failed install apart from a failed check, and offers it again", async () => {
     checkForUpdate.mockResolvedValue({ version: "9.9.9", body: null });
     installUpdate.mockRejectedValueOnce(new Error("no"));
-    render(<LoadingScreen message="BloxBot couldn't start" error onRetry={() => {}} />);
+    render(<LoadingScreen message="YggBlox couldn't start" error onRetry={() => {}} />);
     fireEvent.click(await screen.findByRole("button", { name: "Install v9.9.9 & restart" }));
     expect(await screen.findByRole("button", { name: "Retry the update" })).toBeVisible();
     expect(screen.getByRole("status")).toHaveTextContent("Couldn't install the update");
@@ -255,7 +255,7 @@ describe("startup progress", () => {
 
     const quiet = getStartupPresentation("engine", downloading, true);
     expect(quiet.detail).toBe(
-      "Connection paused. Check your Wi-Fi or security software. BloxBot keeps trying.",
+      "Connection paused. Check your Wi-Fi or security software. YggBlox keeps trying.",
     );
     expect(quiet.startup.meta).toBe("50%");
     // With no total to measure against there's no percentage, and the old speed is no use.
@@ -289,7 +289,7 @@ describe("startup progress", () => {
     expect(screen.getByRole("heading", { name: "Setup couldn't finish" })).toBeVisible();
     expect(
       screen.getByText(
-        "BloxBot couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
+        "YggBlox couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
       ),
     ).toBeVisible();
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
@@ -305,8 +305,8 @@ describe("startup progress", () => {
     "Unable to download a verified OpenCode 1.x.x release and no cached copy is available. " +
     `Release check: GitHub release lookup failed with HTTP 403. Pinned v1.18.33: Failed to extract the OpenCode archive (reason: ${reason})`;
 
-  it("tells people to allow BloxBot in their antivirus and shows the folder to exclude", () => {
-    const folder = "C:\\Users\\example\\AppData\\Roaming\\BloxBot\\opencode";
+  it("tells people to allow YggBlox in their antivirus and shows the folder to exclude", () => {
+    const folder = "C:\\Users\\example\\AppData\\Roaming\\YggBlox\\opencode";
     const technicalDetail = installFailure("blocked_by_security");
     const presentation = getStartupErrorPresentation(technicalDetail, folder);
 
@@ -315,7 +315,7 @@ describe("startup progress", () => {
     expect(screen.getByRole("heading", { name: "Setup couldn't finish" })).toBeVisible();
     expect(
       screen.getByText(
-        "Security software blocked BloxBot's engine. Add this folder as an exclusion, then try again.",
+        "Security software blocked YggBlox's engine. Add this folder as an exclusion, then try again.",
       ),
     ).toBeVisible();
     expect(screen.getByText(folder)).toBeVisible();
@@ -340,7 +340,7 @@ describe("startup progress", () => {
     expect(getStartupErrorPresentation(installFailure("network"))).toMatchObject({
       message: "Setup couldn't finish",
       detail:
-        "BloxBot couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
+        "YggBlox couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
     });
   });
 
@@ -352,7 +352,7 @@ describe("startup progress", () => {
 
     expect(
       screen.getByText(
-        "BloxBot couldn't set up its engine. Try again, or email support if it keeps failing.",
+        "YggBlox couldn't set up its engine. Try again, or email support if it keeps failing.",
       ),
     ).toBeVisible();
     expect(screen.queryByText(/internet connection/)).not.toBeInTheDocument();

@@ -91,10 +91,10 @@ export class SessionNotifier {
         break;
       }
       case "question.asked":
-        announce(event.properties.sessionID, "chat_question", "BloxBot has a question");
+        announce(event.properties.sessionID, "chat_question", "YggBlox has a question");
         break;
       case "permission.asked":
-        announce(event.properties.sessionID, "chat_permission", "BloxBot needs your approval");
+        announce(event.properties.sessionID, "chat_permission", "YggBlox needs your approval");
         break;
     }
   }

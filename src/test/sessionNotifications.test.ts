@@ -119,8 +119,8 @@ describe("SessionNotifier", () => {
     send(event("permission.asked", { sessionID: "chat" }));
 
     expect(attention.mock.calls.map(([title]) => title)).toEqual([
-      "BloxBot has a question",
-      "BloxBot needs your approval",
+      "YggBlox has a question",
+      "YggBlox needs your approval",
     ]);
   });
 });

@@ -62,12 +62,12 @@ export function useUpdater(): void {
           // Minor/major — show persistent toast requiring manual action.
           console.debug(`[updater] Prompting for update ${currentVersion} → ${update.version}`);
 
-          notify.message(`BloxBot ${update.version} is available`, {
+          notify.message(`YggBlox ${update.version} is available`, {
             name: "update_available",
             className: "update-available-toast",
             description: createElement(UpdateReleaseNotes, { body: update.body }),
             duration: Number.POSITIVE_INFINITY,
-            system: { body: "Open BloxBot to install it." },
+            system: { body: "Open YggBlox to install it." },
             action: {
               label: "Install & Restart",
               onClick: async () => {

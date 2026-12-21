@@ -98,7 +98,7 @@ function discoveredPlaceIds(targets: readonly StudioTarget[]): string[] {
 }
 
 /** Shown only when Studio's helper is missing, which is when a link to get Studio helps. */
-export const STUDIO_NOT_INSTALLED = "BloxBot can't find Roblox Studio. Check it's installed.";
+export const STUDIO_NOT_INSTALLED = "YggBlox can't find Roblox Studio. Check it's installed.";
 
 /**
  * A closed Studio lists nothing rather than failing, so a failure means Studio's helper is missing,
@@ -129,14 +129,14 @@ const PLACE_CLOSED_PROMPT_REFERENCE =
  * No names here: a place's name is written by whoever made it, and has no business in a prompt.
  */
 const CHOOSE_STUDIO_PROMPT_REFERENCE =
-  "Several Roblox Studio places are open and this chat hasn't chosen one. Before using any Roblox Studio tool, ask the person to choose one in BloxBot's Studio picker. If the request has nothing to do with Roblox, ignore this.";
+  "Several Roblox Studio places are open and this chat hasn't chosen one. Before using any Roblox Studio tool, ask the person to choose one in YggBlox's Studio picker. If the request has nothing to do with Roblox, ignore this.";
 
 /**
  * Still finding Studios when a message goes out anyway, so nothing says which place is this chat's
  * and the agent mustn't pick one itself.
  */
 const STILL_FINDING_PROMPT_REFERENCE =
-  "BloxBot hasn't finished finding which Roblox Studio places are open. Do not use Roblox Studio tools. If the request needs Studio, ask the person to try again in a moment.";
+  "YggBlox hasn't finished finding which Roblox Studio places are open. Do not use Roblox Studio tools. If the request needs Studio, ask the person to try again in a moment.";
 
 export function createStudioTargetPromptReference(target: StudioTarget): string {
   return `Route every Roblox Studio MCP tool call for this request to studio_id ${JSON.stringify(target.key)}. The selected Studio is ${JSON.stringify(target.label)}${target.placeId ? ` with Place ID ${JSON.stringify(target.placeId)}` : ""}. Do not call set_active_studio; routing is stateless. Re-list Studios and stop if this studio_id is no longer connected.`;

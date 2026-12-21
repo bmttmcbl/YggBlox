@@ -46,7 +46,7 @@ export function useCheckProvider() {
 
       const created = await client.session.create(
         {
-          title: "BloxBot connection check",
+          title: "YggBlox connection check",
           metadata: { bloxbotHidden: true, purpose: "provider-check" },
         },
         { throwOnError: true },

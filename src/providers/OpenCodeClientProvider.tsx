@@ -90,7 +90,7 @@ function getEnginePresentation(progress: OpenCodeStartupProgress): StartupPresen
         : undefined;
     const percentage = fraction === undefined ? null : `${Math.round(fraction * 100)}%`;
     return {
-      message: "Downloading BloxBot's engine",
+      message: "Downloading YggBlox's engine",
       detail: "It's kept for next time",
       startup: {
         step: 1,
@@ -152,7 +152,7 @@ function slowPresentation(
   return {
     ...presentation,
     detail: downloading
-      ? "Connection paused. Check your Wi-Fi or security software. BloxBot keeps trying."
+      ? "Connection paused. Check your Wi-Fi or security software. YggBlox keeps trying."
       : scannable
         ? "Taking longer than usual. Security software can slow this."
         : "Taking longer than usual. Still trying.",
@@ -191,7 +191,7 @@ export function getStartupErrorPresentation(
     return {
       message: "Setup couldn't finish",
       detail:
-        "Security software blocked BloxBot's engine. Add this folder as an exclusion, then try again.",
+        "Security software blocked YggBlox's engine. Add this folder as an exclusion, then try again.",
       detailPath: installFolder ?? undefined,
       helpLink: exclusionHelp(),
       technicalDetail,
@@ -208,18 +208,18 @@ export function getStartupErrorPresentation(
 
   if (reason === "database_locked") {
     return {
-      message: "BloxBot couldn't start",
+      message: "YggBlox couldn't start",
       detail:
-        "Another copy of BloxBot is still open and using your chats. Close it, or restart your computer, then try again.",
+        "Another copy of YggBlox is still open and using your chats. Close it, or restart your computer, then try again.",
       technicalDetail,
     };
   }
 
   if (reason === "database_io") {
     return {
-      message: "BloxBot couldn't start",
+      message: "YggBlox couldn't start",
       detail:
-        "BloxBot couldn't open your saved chats. Check that your computer has free space, then restart it and try again. If it keeps happening, your antivirus may be blocking the BloxBot folder.",
+        "YggBlox couldn't open your saved chats. Check that your computer has free space, then restart it and try again. If it keeps happening, your antivirus may be blocking the YggBlox folder.",
       helpLink: exclusionHelp(),
       technicalDetail,
     };
@@ -227,12 +227,12 @@ export function getStartupErrorPresentation(
 
   if (reason === "folder_blocked") {
     return {
-      message: "BloxBot couldn't start",
+      message: "YggBlox couldn't start",
       // Neither OneDrive nor Controlled folder access covers the user folder itself unless someone
       // set them up to, so the usual cause is security software or a school or work policy.
       detail: navigator.userAgent.includes("Windows")
-        ? "Something on this computer stopped BloxBot from saving files in the BloxBot folder in your user folder. That's usually antivirus, or a setting from your school or workplace. Allow BloxBot in your antivirus, or ask whoever looks after this computer, then try again."
-        : "BloxBot isn't allowed to save files in the BloxBot folder in your home folder. Make sure your account can change that folder, then try again.",
+        ? "Something on this computer stopped YggBlox from saving files in the YggBlox folder in your user folder. That's usually antivirus, or a setting from your school or workplace. Allow YggBlox in your antivirus, or ask whoever looks after this computer, then try again."
+        : "YggBlox isn't allowed to save files in the YggBlox folder in your home folder. Make sure your account can change that folder, then try again.",
       helpLink: exclusionHelp(),
       technicalDetail,
     };
@@ -242,7 +242,7 @@ export function getStartupErrorPresentation(
     return {
       message: "Setup couldn't finish",
       detail:
-        "BloxBot couldn't set up its engine. Try again, or email support if it keeps failing.",
+        "YggBlox couldn't set up its engine. Try again, or email support if it keeps failing.",
       technicalDetail,
     };
   }
@@ -254,7 +254,7 @@ export function getStartupErrorPresentation(
     normalized.includes("stopped unexpectedly")
   ) {
     return {
-      message: "BloxBot couldn't start",
+      message: "YggBlox couldn't start",
       detail:
         "Its local engine stopped. Try again. If it keeps stopping, allow this folder in your antivirus.",
       detailPath: installFolder ?? undefined,
@@ -268,7 +268,7 @@ export function getStartupErrorPresentation(
     normalized.includes("did not become healthy")
   ) {
     return {
-      message: "BloxBot couldn't start",
+      message: "YggBlox couldn't start",
       detail:
         "Its local engine didn't respond. Allow this folder in your antivirus or pause your VPN, then try again.",
       detailPath: installFolder ?? undefined,
@@ -302,7 +302,7 @@ export function getStartupErrorPresentation(
     return {
       message: "Setup couldn't finish",
       detail:
-        "BloxBot couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
+        "YggBlox couldn't download its setup files. Check your internet connection, VPN, or firewall, then try again.",
       technicalDetail,
     };
   }
@@ -311,7 +311,7 @@ export function getStartupErrorPresentation(
     return {
       message: "This computer isn't supported yet",
       detail:
-        "BloxBot couldn't find a compatible setup package for this system. Check for an app update or email support.",
+        "YggBlox couldn't find a compatible setup package for this system. Check for an app update or email support.",
       technicalDetail,
     };
   }
@@ -319,7 +319,7 @@ export function getStartupErrorPresentation(
   return {
     message: "Setup couldn't finish",
     detail:
-      "BloxBot hit a problem while preparing its engine. Try again, or email support if it keeps failing.",
+      "YggBlox hit a problem while preparing its engine. Try again, or email support if it keeps failing.",
     technicalDetail,
   };
 }
@@ -474,7 +474,7 @@ export function OpenCodeClientProvider({
 
     function showReconnectToast() {
       if (reconnectToastId != null) return;
-      reconnectToastId = notify.error("Lost connection to BloxBot's engine", {
+      reconnectToastId = notify.error("Lost connection to YggBlox's engine", {
         name: "connection_lost",
         description: "Replies won't update until it's back.",
         duration: Number.POSITIVE_INFINITY,

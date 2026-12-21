@@ -91,12 +91,12 @@ describe("notify", () => {
     setNotificationPreferences({ ...ALL, finished: false }, false);
     setFocused(false);
 
-    notify.attention("BloxBot has a question", { name: "chat_question" });
+    notify.attention("YggBlox has a question", { name: "chat_question" });
     expect(desktop.showSystemNotification).toHaveBeenCalledOnce();
 
     desktop.showSystemNotification.mockClear();
     setNotificationPreferences({ ...ALL, waiting: false, app: false }, false);
-    notify.attention("BloxBot needs your approval", { name: "chat_permission" });
+    notify.attention("YggBlox needs your approval", { name: "chat_permission" });
     notify.error("Lost connection", { name: "connection_lost", system: true });
     expect(desktop.showSystemNotification).not.toHaveBeenCalled();
     notify.attention("Chat finished", { name: "chat_finished" });
@@ -125,7 +125,7 @@ describe("notify", () => {
 
     expect(playChime).not.toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledWith(
-      "Notifications are off for BloxBot",
+      "Notifications are off for YggBlox",
       expect.objectContaining({ description: expect.stringContaining("settings") }),
     );
   });
