@@ -69,6 +69,11 @@ jobs:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
         run: |
+          if [[ -z "$APPLE_CERTIFICATE" ]]; then
+            echo "No APPLE_CERTIFICATE secret configured; skipping macOS code signing."
+            echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
           keychain="$RUNNER_TEMP/yggblox-signing.keychain-db"
           keychain_password="$(openssl rand -base64 32)"
           certificate="$RUNNER_TEMP/yggblox-signing.p12"

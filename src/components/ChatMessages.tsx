@@ -1350,7 +1350,7 @@ function ChatMessages() {
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
         aria-hidden="true"
       >
-        <YggBloxMark size={210} variant="glyph" className="text-foreground/[0.03]" />
+        <YggBloxMark size={210} variant="glyph" className="ygg-watermark text-foreground" />
       </div>
       <div
         ref={containerRef}

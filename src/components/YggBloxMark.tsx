@@ -84,7 +84,7 @@ export function YggVaultMedallion({ size = 46 }: { size?: number }) {
         <circle cx="60" cy="60" r="57" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 7" />
       </svg>
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full text-foreground/25"
+        className="pointer-events-none absolute inset-0 h-full w-full text-foreground/40 dark:text-foreground/25"
         viewBox="0 0 120 120"
         fill="none"
       >
