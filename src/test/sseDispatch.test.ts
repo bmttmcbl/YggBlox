@@ -169,6 +169,33 @@ describe("sseDispatch", () => {
       const statuses = qc.getQueryData<Record<string, SessionStatus>>(qk.statuses)!;
       expect(statuses.s1.type).toBe("idle");
     });
+
+    it("invalidates active session messages once when transitioning from busy to idle", () => {
+      const calls: unknown[] = [];
+      const orig = qc.invalidateQueries.bind(qc);
+      qc.invalidateQueries = ((filters?: unknown) => {
+        calls.push(filters);
+        return orig(filters as Parameters<typeof orig>[0]);
+      }) as typeof qc.invalidateQueries;
+
+      qc.setQueryData(qk.statuses, { s1: { type: "busy" } as SessionStatus });
+      dispatch(qc, { type: "session.idle", properties: { sessionID: "s1" } }, "s1");
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toEqual({
+        queryKey: qk.messages("s1"),
+        exact: true,
+        refetchType: "active",
+      });
+
+      // Duplicate idle on an already-idle session must NOT refetch again.
+      dispatch(qc, { type: "session.idle", properties: { sessionID: "s1" } }, "s1");
+      expect(calls).toHaveLength(1);
+
+      // Background session must NOT invalidate messages.
+      qc.setQueryData(qk.statuses, { s2: { type: "busy" } as SessionStatus });
+      dispatch(qc, { type: "session.idle", properties: { sessionID: "s2" } }, "s1");
+      expect(calls).toHaveLength(1);
+    });
   });
 
   describe("session.error", () => {

@@ -166,10 +166,26 @@ function dispatchEvent(
     }
     case "session.idle": {
       const { sessionID } = event.properties;
+      const previousStatus = queryClient.getQueryData<Record<string, SessionStatus>>(qk.statuses)?.[
+        sessionID
+      ]?.type;
       queryClient.setQueryData<Record<string, SessionStatus>>(qk.statuses, (prev) => {
         if (prev?.[sessionID]?.type === "idle") return prev;
         return { ...prev, [sessionID]: { type: "idle" } as SessionStatus };
       });
+      // Reconcile the active session once per completed turn so a missed or reordered SSE event
+      // self-heals from OpenCode's persisted history without firing on duplicate idle events.
+      if (
+        sessionID === currentSessionId &&
+        previousStatus !== undefined &&
+        previousStatus !== "idle"
+      ) {
+        void queryClient.invalidateQueries({
+          queryKey: qk.messages(sessionID),
+          exact: true,
+          refetchType: "active",
+        });
+      }
       break;
     }
     case "message.updated": {
