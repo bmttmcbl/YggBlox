@@ -110,6 +110,7 @@
 
 :root {
   color-scheme: light;
+  --ygg-tree-line: rgb(15 17 23 / 15%);
   --running: #2563eb;
   --radius: 0.42rem;
   --background: #f2f4f7;
@@ -149,6 +150,7 @@
 
 .dark {
   color-scheme: dark;
+  --ygg-tree-line: rgb(255 255 255 / 11%);
   --running: #7da6ff;
   --background: #0c0d11;
   --foreground: #eff1f5;
@@ -975,18 +977,6 @@
 
 /* ── YggBlox Nordic Obsidian Signature ──────────────────────────── */
 
-.ygg-grid-bg {
-  background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--foreground) 4.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 4.5%, transparent) 1px, transparent 1px),
-    radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px, 64px 64px, 16px 16px;
-  background-position: center center;
-  -webkit-mask-image: radial-gradient(ellipse 74% 64% at 50% 48%, black 12%, transparent 98%);
-  mask-image: radial-gradient(ellipse 74% 64% at 50% 48%, black 12%, transparent 98%);
-  opacity: 0.72;
-}
-
 .ygg-composer-shell {
   box-shadow: 0 0 0 1px rgb(0 0 0 / 4%), 0 8px 24px -8px rgb(0 0 0 / 8%);
 }
@@ -1042,46 +1032,6 @@
 
 .ygg-branch-rail {
   border-left: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
-}
-
-@keyframes ygg-stream-sweep {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.ygg-stream-line {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in oklch, var(--foreground) 20%, transparent) 30%,
-    color-mix(in oklch, var(--foreground) 92%, transparent) 50%,
-    color-mix(in oklch, var(--foreground) 20%, transparent) 70%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: ygg-stream-sweep 1.6s linear infinite;
-}
-
-@keyframes ygg-spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes ygg-spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-.ygg-orbit-cw {
-  animation: ygg-spin-slow 32s linear infinite;
-}
-
-.ygg-orbit-ccw {
-  animation: ygg-spin-reverse 46s linear infinite;
-}
-
-.ygg-orbit-fast {
-  animation: ygg-spin-slow 2.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1152,14 +1102,6 @@
 }
 
 /* Light Mode Contrast Parity */
-:root:not(.dark) .ygg-grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(15 17 23 / 7.5%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 17 23 / 7.5%) 1px, transparent 1px),
-    radial-gradient(rgb(15 17 23 / 20%) 1px, transparent 1px);
-  opacity: 0.9;
-}
-
 :root:not(.dark) .ygg-cap-pill {
   border-color: rgb(15 17 23 / 16%);
   background: #ffffff;
@@ -1204,10 +1146,19 @@
   box-shadow: 0 1px 2px rgb(15 17 23 / 6%);
 }
 
-.ygg-watermark {
-  opacity: 0.065;
+@keyframes ygg-stream-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
 }
 
-.dark .ygg-watermark {
-  opacity: 0.035;
+.ygg-stream-bar {
+  will-change: transform;
+  animation: ygg-stream-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ygg-stream-bar {
+    animation: none;
+    transform: translateX(100%);
+  }
 }

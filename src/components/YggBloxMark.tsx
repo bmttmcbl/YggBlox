@@ -75,14 +75,6 @@ export function YggVaultMedallion({ size = 46 }: { size?: number }) {
       style={{ width: frame, height: frame }}
       aria-hidden="true"
     >
-      <div className="pointer-events-none absolute -inset-6 rounded-full bg-foreground/[0.045] blur-2xl" />
-      <svg
-        className="ygg-orbit-cw pointer-events-none absolute inset-0 h-full w-full text-foreground/[0.14]"
-        viewBox="0 0 120 120"
-        fill="none"
-      >
-        <circle cx="60" cy="60" r="57" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 7" />
-      </svg>
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full text-foreground/40 dark:text-foreground/25"
         viewBox="0 0 120 120"
@@ -107,7 +99,7 @@ export function YggVaultMedallion({ size = 46 }: { size?: number }) {
         <circle cx="13.2" cy="87" r="1.5" fill="currentColor" fillOpacity="0.55" />
         <circle cx="13.2" cy="33" r="1.5" fill="currentColor" fillOpacity="0.55" />
       </svg>
-      <YggBloxMark size={size} className="relative drop-shadow-md" />
+      <YggBloxMark size={size} className="relative" />
     </div>
   );
 }

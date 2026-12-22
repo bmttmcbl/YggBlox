@@ -828,9 +828,11 @@ function ChatInput({
         >
           {isBusy && (
             <div
-              className="ygg-stream-line pointer-events-none absolute inset-x-3 top-0 h-[2px] rounded-full shadow-[0_0_8px_color-mix(in_oklch,var(--foreground)_40%,transparent)]"
+              className="pointer-events-none absolute inset-x-3 top-0 h-[2px] overflow-hidden rounded-full"
               aria-hidden="true"
-            />
+            >
+              <div className="ygg-stream-bar h-full w-1/3 rounded-full bg-foreground/70" />
+            </div>
           )}
           {attachments.length > 0 && (
             <div className="flex gap-2 overflow-x-auto px-3 pt-2 pb-1">

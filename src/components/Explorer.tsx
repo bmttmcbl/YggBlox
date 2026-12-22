@@ -180,7 +180,19 @@ const TreeRow = memo(function TreeRow({
         }
       }}
       className={`group absolute top-0 left-0 flex h-7 w-full cursor-default items-center rounded-md pr-2 text-sm transition-colors duration-100 ${isSelected ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"}`}
-      style={{ paddingLeft: `${8 + depth * 14}px`, transform: `translateY(${start}px)` }}
+      style={{
+        paddingLeft: `${8 + depth * 14}px`,
+        transform: `translateY(${start}px)`,
+        ...(depth > 0
+          ? {
+              backgroundImage:
+                "repeating-linear-gradient(to right, transparent 0px, transparent 13px, var(--ygg-tree-line) 13px, var(--ygg-tree-line) 14px)",
+              backgroundSize: `${depth * 14}px 100%`,
+              backgroundPosition: "2px 0",
+              backgroundRepeat: "no-repeat",
+            }
+          : undefined),
+      }}
       title={`${node.path} ${node.className}`}
     >
       {isSelected && (
@@ -189,37 +201,6 @@ const TreeRow = memo(function TreeRow({
           aria-hidden="true"
         />
       )}
-      {Array.from({ length: depth }, (_, level) => (
-        <span
-          key={level}
-          aria-hidden="true"
-          className={`pointer-events-none absolute top-0 bottom-0 w-px transition-colors ${
-            isSelected && level === depth - 1
-              ? "bg-foreground/35"
-              : "bg-foreground/[0.09] group-hover:bg-foreground/20"
-          }`}
-          style={{ left: `${15 + level * 14}px` }}
-        >
-          {level === depth - 1 && (
-            <>
-              <span
-                className={`absolute top-1/2 left-0 h-px w-[6px] -translate-y-1/2 ${
-                  isSelected
-                    ? "bg-foreground/55"
-                    : "bg-foreground/[0.14] group-hover:bg-foreground/30"
-                }`}
-              />
-              <span
-                className={`absolute top-1/2 -left-[1px] h-[3px] w-[3px] -translate-y-1/2 rounded-full transition-colors ${
-                  isSelected
-                    ? "bg-foreground"
-                    : "bg-foreground/25 group-hover:bg-foreground/60"
-                }`}
-              />
-            </>
-          )}
-        </span>
-      ))}
       <button
         type="button"
         aria-label={`${isExpanded ? "Collapse" : "Expand"} ${node.name}`}

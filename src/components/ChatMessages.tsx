@@ -312,12 +312,6 @@ function ToolRow({
       <span
         className={`relative flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${nodeRing}`}
       >
-        {running && (
-          <span
-            className="ygg-orbit-fast pointer-events-none absolute -inset-[3px] rounded-lg border border-dashed border-foreground/35"
-            aria-hidden="true"
-          />
-        )}
         {isThought ? (
           <YggBloxMark
             size={11}
@@ -1319,7 +1313,6 @@ function ChatMessages() {
   if (messageIds.length === 0 && !isBusy && !sessionError) {
     return (
       <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
-        <div className="ygg-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <ImageLightbox />
         <div className="animate-fade-in-up relative z-10 text-center">
           <div className="mb-4">
@@ -1345,19 +1338,12 @@ function ChatMessages() {
   const virtualItems = virtualizer.getVirtualItems();
 
   return (
-    <div className="ygg-stage-glow relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        aria-hidden="true"
-      >
-        <YggBloxMark size={210} variant="glyph" className="ygg-watermark text-foreground" />
-      </div>
-      <div
-        ref={containerRef}
-        data-chat-scroll
-        onScroll={handleScroll}
-        className="app-scrollbar relative z-10 flex-1 overflow-y-auto [overflow-anchor:none]"
-      >
+    <div
+      ref={containerRef}
+      data-chat-scroll
+      onScroll={handleScroll}
+      className="app-scrollbar flex-1 overflow-y-auto [overflow-anchor:none]"
+    >
       <ImageLightbox />
       <div className="mx-auto max-w-2xl px-4 py-4">
         <div
@@ -1401,7 +1387,6 @@ function ChatMessages() {
         </div>
         <div ref={bottomRef} />
       </div>
-    </div>
     </div>
   );
 }
