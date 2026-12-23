@@ -22,7 +22,7 @@ import { userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { app, BrowserWindow, ipcMain, Menu, net, Notification, shell } from "electron";
+import { app, BrowserWindow, ipcMain, Menu, nativeTheme, net, Notification, shell } from "electron";
 import { autoUpdater } from "electron-updater";
 import { Cause, Data, Effect, Layer, ManagedRuntime, Schema } from "effect";
 
@@ -66,6 +66,12 @@ import { makeStudioMcpBrokerLayer, StudioMcpBroker } from "./services/StudioMcpB
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
 const defaultConfig: AppConfig = DEFAULT_APP_CONFIG;
+
+function windowBackgroundColor(theme: AppConfig["theme"]): string {
+  const isDark =
+    theme === "dark" || (theme === "system" && nativeTheme.shouldUseDarkColors);
+  return isDark ? "#0b0c10" : "#f2f4f7";
+}
 const configMutex = Effect.unsafeMakeSemaphore(1);
 
 function configPath(): string {
@@ -317,7 +323,24 @@ const registerIpcHandlers = Effect.sync(() => {
     ),
   );
   ipcMain.handle(channels.loadConfig, () => runMain(loadConfig));
-  ipcMain.handle(channels.patchConfig, (_event, patch: unknown) => runMain(patchConfig(patch)));
+  ipcMain.handle(channels.patchConfig, (_event, patch: unknown) =>
+    runMain(
+      patchConfig(patch).pipe(
+        Effect.tap(() =>
+          loadConfig.pipe(
+            Effect.tap((next) =>
+              Effect.sync(() => {
+                if (mainWindow && !mainWindow.isDestroyed()) {
+                  mainWindow.setBackgroundColor(windowBackgroundColor(next.theme));
+                }
+              }),
+            ),
+            Effect.catchAll(() => Effect.void),
+          ),
+        ),
+      ),
+    ),
+  );
   // The system prompt and Blender's settings both read opencode.json and write it back, so one
   // mustn't write over the other's change.
   const configWrites = Effect.unsafeMakeSemaphore(1);
@@ -601,6 +624,10 @@ const registerIpcHandlers = Effect.sync(() => {
 
 function createWindow(): Effect.Effect<void, DesktopMainError> {
   return Effect.gen(function* () {
+    const startupConfig = yield* loadConfig.pipe(
+      Effect.catchAll(() => Effect.succeed(defaultConfig)),
+    );
+    const backgroundColor = windowBackgroundColor(startupConfig.theme);
     const iconPath = join(
       currentDirectory,
       "..",
@@ -618,7 +645,7 @@ function createWindow(): Effect.Effect<void, DesktopMainError> {
           height: 600,
           minWidth: 520,
           minHeight: 400,
-          backgroundColor: "#ffffff",
+          backgroundColor,
           titleBarStyle: "hiddenInset",
           show: false,
           webPreferences: {
@@ -735,12 +762,34 @@ Effect.runFork(
       autoUpdater.autoInstallOnAppQuit = true;
     });
     yield* registerAppLifecycle;
+    if (process.platform === "win32") {
+      app.commandLine.appendSwitch("disable-direct-composition");
+    }
     yield* Effect.tryPromise({
       try: () => app.whenReady(),
       catch: (cause) => new DesktopMainError({ message: "Electron failed to become ready", cause }),
     });
     yield* registerIpcHandlers;
     yield* Effect.sync(() => Menu.setApplicationMenu(null));
+    yield* Effect.sync(() =>
+      nativeTheme.on("updated", () => {
+        if (!mainWindow || mainWindow.isDestroyed()) return;
+        Effect.runFork(
+          loadConfig.pipe(
+            Effect.catchAll(() => Effect.succeed(defaultConfig)),
+            Effect.tap((cfg) =>
+              Effect.sync(() => {
+                if (mainWindow && !mainWindow.isDestroyed()) {
+                  mainWindow.setBackgroundColor(windowBackgroundColor(cfg.theme));
+                }
+              }),
+            ),
+            Effect.asVoid,
+            Effect.catchAll(() => Effect.void),
+          ),
+        );
+      }),
+    );
     yield* createWindow();
     yield* Effect.sync(() =>
       app.on("activate", () => {
