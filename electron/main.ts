@@ -762,7 +762,11 @@ Effect.runFork(
       autoUpdater.autoInstallOnAppQuit = true;
     });
     yield* registerAppLifecycle;
-    if (process.platform === "win32") {
+    if (
+      process.platform === "win32" &&
+      (process.env.YGGBLOX_DISABLE_DCOMP === "1" ||
+        existsSync(join(app.getPath("userData"), "disable-dcomp")))
+    ) {
       app.commandLine.appendSwitch("disable-direct-composition");
     }
     yield* Effect.tryPromise({

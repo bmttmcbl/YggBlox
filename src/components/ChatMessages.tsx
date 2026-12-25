@@ -1,5 +1,5 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { YggBloxMark, YggVaultMedallion } from "@/components/YggBloxMark";
+import { YggBloxMark } from "@/components/YggBloxMark";
 import {
   Bot,
   Brain,
@@ -1315,21 +1315,10 @@ function ChatMessages() {
       <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
         <ImageLightbox />
         <div className="animate-fade-in-up relative z-10 text-center">
-          <div className="mb-4">
-            <YggVaultMedallion size={46} />
-          </div>
-          <div className="mb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground/80">
-            YggBlox · New Session
-          </div>
           <h2 className="text-lg font-medium tracking-[-0.02em] text-foreground">What would you like to build?</h2>
           <p className="mt-2 text-xs text-muted-foreground">
             Ask me to work on your Roblox game, build a small website, or anything else.
           </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">MCP</span>
-            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">LUAU</span>
-            <span className="ygg-cap-pill rounded-md px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">BLENDER 3D</span>
-          </div>
         </div>
       </div>
     );
@@ -1342,7 +1331,7 @@ function ChatMessages() {
       ref={containerRef}
       data-chat-scroll
       onScroll={handleScroll}
-      className="app-scrollbar flex-1 overflow-y-auto [overflow-anchor:none]"
+      className="app-scrollbar flex-1 overflow-y-auto bg-background [overflow-anchor:none]"
     >
       <ImageLightbox />
       <div className="mx-auto max-w-2xl px-4 py-4">

@@ -947,21 +947,13 @@
 }
 
 .text-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--muted-foreground) 0%,
-    var(--foreground) 50%,
-    var(--muted-foreground) 100%
-  );
-  background-size: 200% 100%;
-  background-clip: text;
-  color: transparent;
-  animation: text-shimmer 1.8s linear infinite;
+  color: var(--foreground);
+  animation: text-shimmer 1.6s ease-in-out infinite;
 }
 
 @keyframes text-shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1077,12 +1069,6 @@
   border-color: color-mix(in oklch, var(--foreground) 62%, transparent);
 }
 
-.ygg-cap-pill {
-  border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
-  background: color-mix(in oklch, var(--card) 72%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 4%, transparent);
-}
-
 .ygg-sidebar-header {
   border-bottom: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent);
   background: linear-gradient(
@@ -1102,12 +1088,6 @@
 }
 
 /* Light Mode Contrast Parity */
-:root:not(.dark) .ygg-cap-pill {
-  border-color: rgb(15 17 23 / 16%);
-  background: #ffffff;
-  color: #3f4552;
-  box-shadow: 0 1px 2px rgb(15 17 23 / 6%);
-}
 
 :root:not(.dark) .ygg-composer-shell {
   border-color: rgb(15 17 23 / 18%);

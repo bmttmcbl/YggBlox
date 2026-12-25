@@ -1,5 +1,5 @@
 import { Boxes, Play } from "lucide-react";
-import { YggVaultMedallion } from "@/components/YggBloxMark";
+import { YggBloxMark } from "@/components/YggBloxMark";
 import posthog from "posthog-js/dist/module.full.no-external.js";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -438,20 +438,12 @@ function Chat() {
           <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
             <div className="animate-fade-in-up relative z-10 text-center">
               <div className="mb-5">
-                <YggVaultMedallion size={50} />
-              </div>
-              <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-muted-foreground/80">
-                YggBlox · Studio Engine
+                <YggBloxMark size={48} className="mx-auto" />
               </div>
               <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">What would you like to build?</h2>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 Start a new chat, or pick up where you left off.
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">STUDIO MCP · LIVE TREE</span>
-                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">LUAU · PLAYTEST</span>
-                <span className="ygg-cap-pill rounded-md px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">BLENDER · GLB/FBX</span>
-              </div>
               <button
                 ref={newChatRef}
                 onClick={() => createSession.mutate()}
